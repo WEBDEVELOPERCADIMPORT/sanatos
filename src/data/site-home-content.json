@@ -103,7 +103,7 @@
       "title": "SanaTos ya disponible en",
       "logo": "/images/home/cvs-pharmacy-logo.png",
       "logoAlt": "CVS Pharmacy",
-      "videoSrc": "/images/home/cvs-promo.mp4",
+      "videoSrc": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/video/cvs-promo.mp4",
       "closeLabel": "Cerrar anuncio"
     },
     "comparisonSection": {
@@ -117,48 +117,102 @@
       "rows": [
         {
           "feature": "Alivio rápido y prolongado",
-          "sanatos": { "status": "success", "text": "Hasta 12 horas" },
-          "others": { "status": "warning", "text": "Alivio temporal limitado" }
+          "sanatos": {
+            "status": "success",
+            "text": "Hasta 12 horas"
+          },
+          "others": {
+            "status": "warning",
+            "text": "Alivio temporal limitado"
+          }
         },
         {
           "feature": "Presentaciones para toda la familia",
-          "sanatos": { "status": "success", "text": "Bebés, niños y adultos" },
-          "others": { "status": "warning", "text": "Opciones limitadas por edad" }
+          "sanatos": {
+            "status": "success",
+            "text": "Bebés, niños y adultos"
+          },
+          "others": {
+            "status": "warning",
+            "text": "Opciones limitadas por edad"
+          }
         },
         {
           "feature": "Opciones sin alcohol ni azúcar",
-          "sanatos": { "status": "success", "text": "Sí" },
-          "others": { "status": "warning", "text": "Varía según fórmula" }
+          "sanatos": {
+            "status": "success",
+            "text": "Sí"
+          },
+          "others": {
+            "status": "warning",
+            "text": "Varía según fórmula"
+          }
         },
         {
           "feature": "Fórmulas específicas para día y noche",
-          "sanatos": { "status": "success", "text": "Sí, sin sueño de día" },
-          "others": { "status": "error", "text": "Fórmulas genéricas" }
+          "sanatos": {
+            "status": "success",
+            "text": "Sí, sin sueño de día"
+          },
+          "others": {
+            "status": "error",
+            "text": "Fórmulas genéricas"
+          }
         },
         {
           "feature": "Uso para congestión y tos seca",
-          "sanatos": { "status": "success", "text": "Cobertura completa" },
-          "others": { "status": "error", "text": "Enfoque parcial" }
+          "sanatos": {
+            "status": "success",
+            "text": "Cobertura completa"
+          },
+          "others": {
+            "status": "error",
+            "text": "Enfoque parcial"
+          }
         },
         {
           "feature": "Sabores agradables y variados",
-          "sanatos": { "status": "success", "text": "Cereza, bayas, miel y limón" },
-          "others": { "status": "warning", "text": "Sabores fuertes o medicinales" }
+          "sanatos": {
+            "status": "success",
+            "text": "Cereza, bayas, miel y limón"
+          },
+          "others": {
+            "status": "warning",
+            "text": "Sabores fuertes o medicinales"
+          }
         },
         {
           "feature": "Fácil de dosificar",
-          "sanatos": { "status": "success", "text": "Incluye dosificador" },
-          "others": { "status": "warning", "text": "Depende de la presentación" }
+          "sanatos": {
+            "status": "success",
+            "text": "Incluye dosificador"
+          },
+          "others": {
+            "status": "warning",
+            "text": "Depende de la presentación"
+          }
         },
         {
           "feature": "Respaldado por laboratorios certificados",
-          "sanatos": { "status": "success", "text": "Fabricado en EE.UU." },
-          "others": { "status": "warning", "text": "Estándares variables" }
+          "sanatos": {
+            "status": "success",
+            "text": "Fabricado en EE.UU."
+          },
+          "others": {
+            "status": "warning",
+            "text": "Estándares variables"
+          }
         },
         {
           "feature": "Calidad de farmacia",
-          "sanatos": { "status": "success", "text": "Certificación Pharmadel" },
-          "others": { "status": "error", "text": "Sin respaldo especializado" }
+          "sanatos": {
+            "status": "success",
+            "text": "Certificación Pharmadel"
+          },
+          "others": {
+            "status": "error",
+            "text": "Sin respaldo especializado"
+          }
         }
       ]
     }
@@ -267,7 +321,7 @@
       "title": "SanaTos now available at",
       "logo": "/images/home/cvs-pharmacy-logo.png",
       "logoAlt": "CVS Pharmacy",
-      "videoSrc": "/images/home/cvs-promo.mp4",
+      "videoSrc": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/video/cvs-promo.mp4",
       "closeLabel": "Close announcement"
     },
     "comparisonSection": {
@@ -281,48 +335,102 @@
       "rows": [
         {
           "feature": "Fast and long-lasting relief",
-          "sanatos": { "status": "success", "text": "Up to 12 hours" },
-          "others": { "status": "warning", "text": "Limited temporary relief" }
+          "sanatos": {
+            "status": "success",
+            "text": "Up to 12 hours"
+          },
+          "others": {
+            "status": "warning",
+            "text": "Limited temporary relief"
+          }
         },
         {
           "feature": "Presentations for the whole family",
-          "sanatos": { "status": "success", "text": "Toddlers, kids & adults" },
-          "others": { "status": "warning", "text": "Limited age options" }
+          "sanatos": {
+            "status": "success",
+            "text": "Toddlers, kids & adults"
+          },
+          "others": {
+            "status": "warning",
+            "text": "Limited age options"
+          }
         },
         {
           "feature": "Alcohol-free and sugar-free options",
-          "sanatos": { "status": "success", "text": "Yes" },
-          "others": { "status": "warning", "text": "Varies by formula" }
+          "sanatos": {
+            "status": "success",
+            "text": "Yes"
+          },
+          "others": {
+            "status": "warning",
+            "text": "Varies by formula"
+          }
         },
         {
           "feature": "Specific daytime and nighttime formulas",
-          "sanatos": { "status": "success", "text": "Yes, non-drowsy day" },
-          "others": { "status": "error", "text": "Generic formulas" }
+          "sanatos": {
+            "status": "success",
+            "text": "Yes, non-drowsy day"
+          },
+          "others": {
+            "status": "error",
+            "text": "Generic formulas"
+          }
         },
         {
           "feature": "Use for congestion and dry cough",
-          "sanatos": { "status": "success", "text": "Complete coverage" },
-          "others": { "status": "error", "text": "Partial focus" }
+          "sanatos": {
+            "status": "success",
+            "text": "Complete coverage"
+          },
+          "others": {
+            "status": "error",
+            "text": "Partial focus"
+          }
         },
         {
           "feature": "Pleasant and varied flavors",
-          "sanatos": { "status": "success", "text": "Cherry, berry, honey & lemon" },
-          "others": { "status": "warning", "text": "Strong medicinal taste" }
+          "sanatos": {
+            "status": "success",
+            "text": "Cherry, berry, honey & lemon"
+          },
+          "others": {
+            "status": "warning",
+            "text": "Strong medicinal taste"
+          }
         },
         {
           "feature": "Easy to dose",
-          "sanatos": { "status": "success", "text": "Dosing cup included" },
-          "others": { "status": "warning", "text": "Depends on presentation" }
+          "sanatos": {
+            "status": "success",
+            "text": "Dosing cup included"
+          },
+          "others": {
+            "status": "warning",
+            "text": "Depends on presentation"
+          }
         },
         {
           "feature": "Backed by certified laboratories",
-          "sanatos": { "status": "success", "text": "Made in the USA" },
-          "others": { "status": "warning", "text": "Variable standards" }
+          "sanatos": {
+            "status": "success",
+            "text": "Made in the USA"
+          },
+          "others": {
+            "status": "warning",
+            "text": "Variable standards"
+          }
         },
         {
           "feature": "Pharmacy-grade quality",
-          "sanatos": { "status": "success", "text": "Pharmadel certified" },
-          "others": { "status": "error", "text": "No specialized backing" }
+          "sanatos": {
+            "status": "success",
+            "text": "Pharmadel certified"
+          },
+          "others": {
+            "status": "error",
+            "text": "No specialized backing"
+          }
         }
       ]
     }
