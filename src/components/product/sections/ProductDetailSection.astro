@@ -1,0 +1,145 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import type { CategoryItem } from "../../../actions/categories/getHomeCategories.action";
+import type { ProductItem } from "../../../actions/products/getProductsByCategory.action";
+import { useTranslations } from "../../../i18n/utils.i18n";
+import productContent from "../../../data/site-product-content.json";
+import Breadcrumb from "../../common/Breadcrumb.astro";
+import ProductSpecsAccordion from "../components/ProductSpecsAccordion.astro";
+
+interface Props {
+  product: ProductItem;
+  category: CategoryItem;
+  lang: Lang;
+}
+
+const { product, category, lang } = Astro.props;
+const globalT = useTranslations(lang);
+const pt = productContent[lang] ?? productContent.es;
+
+const name = product.name;
+const shortDesc = product.short_description;
+const highlights = product.highlights;
+const catName = category.name[lang] ?? category.name.es;
+const catSlug = category.slug[lang] ?? category.slug.es;
+
+const breadcrumbItems = [
+  { label: globalT.ui.homeBreadcrumb, href: `/${lang}/` },
+  { label: catName, href: `/${lang}/product_cat/${catSlug}/` },
+  { label: name },
+];
+
+const specSections = [
+  {
+    id: "uses",
+    title: pt.usesTitle,
+    items: product.uses ?? [],
+  },
+  {
+    id: "ingredients",
+    title: pt.activeIngredientsTitle,
+    items: product.active_ingredients ?? [],
+  },
+  {
+    id: "directions",
+    title: pt.directionsTitle,
+    items: product.directions ?? [],
+  },
+  {
+    id: "warnings",
+    title: pt.warningsTitle,
+    items: product.warnings ?? [],
+  },
+];
+---
+
+<section class="bg-white py-10 sm:py-14">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-8 flex justify-start">
+      <Breadcrumb items={breadcrumbItems} variant="dark" />
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <!-- Left: Product Image -->
+      <div class="lg:col-span-5 bg-surface-light rounded-2xl p-8 sm:p-12 flex items-center justify-center" data-animate="slide-in-left">
+        <img
+          src={product.image}
+          alt={name}
+          class="max-h-96 w-auto object-contain drop-shadow-md"
+        />
+      </div>
+
+      <!-- Right: Product Info & Specs -->
+      <div class="lg:col-span-7 flex flex-col" data-animate="slide-in-right">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-text-main mb-3">
+          {name}
+        </h1>
+
+        <p class="text-base text-text-muted mb-6">
+          {shortDesc}
+        </p>
+
+        {highlights && (highlights.headline || highlights.bullets.length > 0) && (
+          <div class="mb-6 rounded-xl bg-surface-light p-5">
+            {highlights.headline && (
+              <h2 class="text-base font-bold text-text-main mb-3">
+                {highlights.headline}
+              </h2>
+            )}
+            {highlights.bullets.length > 0 && (
+              <ul class="space-y-2">
+                {highlights.bullets.map((b) => (
+                  <li class="flex items-start gap-2.5 text-sm text-text-main">
+                    <span class="mt-1 h-2 w-2 rounded-full bg-brand-navy shrink-0"></span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+
+        <div class="mb-8 flex flex-wrap items-center gap-3">
+          {product.amazon_url && (
+            <a
+              href={product.amazon_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-pill-navy inline-flex items-center gap-2"
+            >
+              <span>{pt.buyOnAmazonCta}</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          )}
+          {product.vas_al_super_url && (
+            <a
+              href={product.vas_al_super_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-pill-navy inline-flex items-center gap-2"
+            >
+              <span>{pt.buyOnVasAlSuperCta}</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          )}
+          <a href={`/${lang}/${pt.whereToBuyPath}`} class="btn-pill-outline">
+            {pt.whereToBuyCta}
+          </a>
+        </div>
+
+        <ProductSpecsAccordion sections={specSections} />
+
+        <!-- FDA & Trust Certification Logos -->
+        <div class="mt-8 flex items-center justify-end gap-5" data-animate="fade-up">
+          <img src="/images/home/certificate-1.webp" alt="15 Years of Trust" loading="lazy" class="h-14 sm:h-16 w-auto object-contain" />
+          <img src="/images/home/certificate-2.webp" alt="FDA Certified" loading="lazy" class="h-14 sm:h-16 w-auto object-contain" />
+          <img src="/images/home/certificate-3.webp" alt="Manufactured in USA" loading="lazy" class="h-14 sm:h-16 w-auto object-contain" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

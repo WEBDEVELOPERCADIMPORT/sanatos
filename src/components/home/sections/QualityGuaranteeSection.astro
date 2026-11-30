@@ -1,0 +1,39 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import homeContent from "../../../data/site-home-content.json";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const section = (homeContent[lang] ?? homeContent.es).qualitySection;
+---
+
+<section class="py-14 sm:py-20 bg-surface-light">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+    <div class="flex justify-center mb-6" data-animate="bubble-pop">
+      <img
+        src={section.sealsImage}
+        alt={section.sealsAlt}
+        loading="lazy"
+        class="h-24 sm:h-32 w-auto object-contain"
+      />
+    </div>
+
+    <h2
+      class="text-2xl sm:text-3xl font-extrabold text-text-main mb-4"
+      data-animate="fade-up"
+      data-animate-delay="100"
+    >
+      {section.title}
+    </h2>
+    <p
+      class="text-sm sm:text-base text-text-muted leading-relaxed max-w-3xl mx-auto"
+      data-animate="fade-up"
+      data-animate-delay="200"
+    >
+      {section.subtitle}
+    </p>
+  </div>
+</section>

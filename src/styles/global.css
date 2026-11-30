@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #23267C;
+  --color-brand-navy-dark: #191B59;
+  --color-brand-orange: #F58220;
+  --color-brand-yellow: #FDB913;
+
+  --color-cat-kids: #D81B60;
+  --color-cat-cold: #1E40AF;
+  --color-cat-pain: #D9381E;
+  --color-cat-day: #E67E22;
+  --color-cat-night: #1D4ED8;
+
+  --color-surface-light: #F4F4F6;
+  --color-surface-card: #EFEFEF;
+
+  --color-text-main: #1E1E24;
+  --color-text-muted: #52525B;
+
+  --color-status-success: #10B981;
+  --color-status-warning: #F59E0B;
+  --color-status-error: #EF4444;
+}
+
+@layer utilities {
+  .bg-hero-gradient {
+    background: linear-gradient(135deg, var(--color-brand-orange) 0%, var(--color-brand-yellow) 100%);
+  }
+
+  .btn-pill-outline {
+    @apply inline-flex items-center justify-center rounded-full border-2 border-text-main bg-white px-7 py-2.5 text-sm font-semibold text-text-main transition-all duration-200 hover:bg-text-main hover:text-white cursor-pointer;
+  }
+
+  .btn-pill-white-outline {
+    @apply inline-flex items-center justify-center rounded-full border-2 border-white bg-transparent px-7 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-white hover:text-brand-orange cursor-pointer;
+  }
+
+  .btn-pill-navy {
+    @apply inline-flex items-center justify-center rounded-full bg-brand-navy px-7 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-brand-navy-dark cursor-pointer;
+  }
+}
+
+@keyframes benefitsMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-benefits-marquee {
+  display: flex;
+  width: max-content;
+  animation: benefitsMarquee 26s linear infinite;
+}
+
+.animate-benefits-marquee:hover {
+  animation-play-state: paused;
+}

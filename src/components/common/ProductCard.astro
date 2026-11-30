@@ -1,0 +1,54 @@
+---
+import type { Lang } from "../../i18n/config.i18n";
+import type { ProductItem } from "../../actions/products/getProductsByCategory.action";
+import { useTranslations } from "../../i18n/utils.i18n";
+
+interface Props {
+  product: ProductItem;
+  lang: Lang;
+  categorySlug: string;
+}
+
+const { product, lang, categorySlug } = Astro.props;
+const t = useTranslations(lang);
+
+const name = product.name;
+const shortDesc = product.short_description;
+const productSlug = product.slug;
+const href = `/${lang}/product/${productSlug}/`;
+---
+
+<article
+  class="product-card flex flex-col items-center text-center p-4 transition-transform duration-200 hover:-translate-y-1"
+  data-animate="fade-up"
+  data-age={product.filters.age.join(",")}
+  data-symptoms={product.filters.symptoms.join(",")}
+  data-format={product.filters.format}
+  data-flavor={product.filters.flavor.join(",")}
+  data-relief={product.filters.relief_type.join(",")}
+>
+  <a href={href} class="w-full flex items-center justify-center mb-4 h-56">
+    <img
+      src={product.image}
+      alt={name}
+      loading="lazy"
+      class="max-h-full w-auto object-contain drop-shadow-sm transition-transform duration-300 hover:scale-105"
+    />
+  </a>
+
+  <h3 class="text-lg font-extrabold text-text-main leading-snug mb-2">
+    <a href={href} class="hover:text-brand-navy transition-colors">
+      {name}
+    </a>
+  </h3>
+
+  <p class="text-sm text-text-muted leading-relaxed mb-5 line-clamp-2 max-w-xs">
+    {shortDesc}
+  </p>
+
+  <div class="mt-auto w-full max-w-[200px]">
+    <a href={href} class="btn-pill-outline w-full">
+      {t.ui.viewDetails}
+    </a>
+  </div>
+</article>

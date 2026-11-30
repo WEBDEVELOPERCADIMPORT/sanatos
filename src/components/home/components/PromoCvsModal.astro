@@ -1,0 +1,128 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import homeContent from "../../../data/site-home-content.json";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = (homeContent[lang] ?? homeContent.es).promoModal;
+---
+
+<div
+  id="cvs-promo-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cvs-promo-title"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 transition-opacity duration-300"
+>
+  <div class="relative w-full max-w-lg rounded-2xl bg-white p-6 sm:p-8 shadow-2xl text-center">
+    <button
+      type="button"
+      id="cvs-promo-close"
+      aria-label={t.closeLabel}
+      class="absolute top-3 right-3 h-8 w-8 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 hover:text-text-main transition-colors text-2xl leading-none cursor-pointer"
+    >
+      &times;
+    </button>
+
+    <h2 id="cvs-promo-title" class="text-lg sm:text-xl font-bold text-text-main mb-2">
+      {t.title}
+    </h2>
+
+    <div class="flex justify-center mb-4">
+      <img
+        src={t.logo}
+        alt={t.logoAlt}
+        class="h-10 sm:h-12 w-auto object-contain"
+      />
+    </div>
+
+    <div class="overflow-hidden rounded-xl bg-black aspect-video w-full">
+      <video
+        id="cvs-promo-video"
+        src={t.videoSrc}
+        preload="auto"
+        autoplay
+        muted
+        playsinline
+        controls
+        loop
+        class="w-full h-full object-cover"
+      ></video>
+    </div>
+  </div>
+</div>
+
+<script>
+  let activeKeydownHandler: ((e: KeyboardEvent) => void) | null = null;
+
+  function setupPromoModal() {
+    const modal = document.getElementById("cvs-promo-modal");
+    const closeBtn = document.getElementById("cvs-promo-close");
+    const video = document.getElementById("cvs-promo-video") as HTMLVideoElement | null;
+    if (!modal || !closeBtn) return;
+
+    if (modal.dataset.initialized === "true") return;
+    modal.dataset.initialized = "true";
+
+    const closeModal = () => {
+      modal.classList.add("hidden");
+      if (video) {
+        video.pause();
+      }
+      if (activeKeydownHandler) {
+        document.removeEventListener("keydown", activeKeydownHandler);
+        activeKeydownHandler = null;
+      }
+    };
+
+    if (video) {
+      // Asegura propiedades DOM tras navegación con ClientRouter (DOMParser/swap)
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+
+      if (video.networkState === HTMLMediaElement.NETWORK_EMPTY || !video.currentSrc) {
+        video.load();
+      }
+
+      const tryPlay = () => {
+        if (!modal.classList.contains("hidden") && document.body.contains(video)) {
+          video.play().catch(() => {});
+        }
+      };
+
+      tryPlay();
+      if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+        video.addEventListener("canplay", tryPlay, { once: true });
+      }
+    }
+
+    if (activeKeydownHandler) {
+      document.removeEventListener("keydown", activeKeydownHandler);
+    }
+    activeKeydownHandler = (e: KeyboardEvent) => {
+      if (!document.body.contains(modal)) {
+        if (activeKeydownHandler) {
+          document.removeEventListener("keydown", activeKeydownHandler);
+          activeKeydownHandler = null;
+        }
+        return;
+      }
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+        closeModal();
+      }
+    };
+
+    closeBtn.onclick = closeModal;
+    modal.onclick = (e) => {
+      if (e.target === modal) closeModal();
+    };
+    document.addEventListener("keydown", activeKeydownHandler);
+  }
+
+  setupPromoModal();
+  document.addEventListener("astro:page-load", setupPromoModal);
+</script>

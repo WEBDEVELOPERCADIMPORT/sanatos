@@ -1,0 +1,59 @@
+---
+import Layout from "../../../../layouts/Layout.astro";
+import { LANGUAGES, type Lang } from "../../../../i18n/config.i18n";
+import { actions } from "astro:actions";
+import ProductDetailSection from "../../../../components/product/sections/ProductDetailSection.astro";
+import Reviews from "../../../../components/common/Reviews.astro";
+import RelatedProductsSection from "../../../../components/product/sections/RelatedProductsSection.astro";
+
+const lang = Astro.params.lang as Lang;
+const { product: productSlug } = Astro.params;
+
+if (!(lang in LANGUAGES) || !productSlug) {
+  return Astro.redirect("/404");
+}
+
+const { data: prodRes, error: prodError } = await Astro.callAction(
+  actions.getProductBySlug,
+  { slug: productSlug, lang }
+);
+
+if (prodError || !prodRes?.data?.product) {
+  return Astro.redirect("/404");
+}
+
+const { product, related } = prodRes.data;
+
+const { data: catRes, error: catError } = await Astro.callAction(
+  actions.getCategoryBySlug,
+  { slug: product.primary_category_id, lang }
+);
+
+if (catError || !catRes?.data) {
+  return Astro.redirect("/404");
+}
+
+const category = catRes.data;
+const categorySlug = category.slug[lang] ?? category.slug.es;
+
+const { data: reviewsRes } = await Astro.callAction(actions.getReviews, {});
+const reviews = reviewsRes?.data ?? [];
+
+const productName = product.name;
+const productDesc = product.short_description;
+---
+
+<Layout
+  title={`${productName} | SanaTos`}
+  description={productDesc}
+  image={product.image}
+  lang={lang}
+>
+  <ProductDetailSection product={product} category={category} lang={lang} />
+  <Reviews lang={lang} reviews={reviews} />
+  <RelatedProductsSection
+    products={related}
+    lang={lang}
+    categorySlug={categorySlug}
+  />
+</Layout>

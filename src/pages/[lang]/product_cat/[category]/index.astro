@@ -1,0 +1,56 @@
+---
+import Layout from "../../../../layouts/Layout.astro";
+import { LANGUAGES, type Lang } from "../../../../i18n/config.i18n";
+import { actions } from "astro:actions";
+import CategoryHeroSection from "../../../../components/category/sections/CategoryHeroSection.astro";
+import CategoryCatalogSection from "../../../../components/category/sections/CategoryCatalogSection.astro";
+
+const lang = Astro.params.lang as Lang;
+const { category: categorySlug } = Astro.params;
+
+if (!(lang in LANGUAGES) || !categorySlug) {
+  return Astro.redirect("/404");
+}
+
+const { data: catRes, error: catError } = await Astro.callAction(
+  actions.getCategoryBySlug,
+  { slug: categorySlug, lang }
+);
+
+if (catError || !catRes?.data) {
+  return Astro.redirect("/404");
+}
+
+const category = catRes.data;
+const categoryName = category.name[lang] ?? category.name.es;
+const categorySubtitle = category.subtitle[lang] ?? category.subtitle.es;
+
+const { data: prodRes } = await Astro.callAction(
+  actions.getProductsByCategory,
+  { categoryId: category.id, lang }
+);
+
+const products = prodRes?.data.products ?? [];
+const facets = prodRes?.data.facets ?? {
+  age: [],
+  symptoms: [],
+  format: [],
+  flavor: [],
+  reliefType: [],
+};
+---
+
+<Layout
+  title={`${categoryName} | SanaTos`}
+  description={categorySubtitle}
+  image={category.bannerImage || undefined}
+  lang={lang}
+>
+  <CategoryHeroSection category={category} lang={lang} />
+  <CategoryCatalogSection
+    category={category}
+    products={products}
+    facets={facets}
+    lang={lang}
+  />
+</Layout>

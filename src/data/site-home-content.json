@@ -1,0 +1,330 @@
+{
+  "es": {
+    "seo": {
+      "title": "Inicio - Dile adiós a la tos con SANATOS - PHARMADEL",
+      "description": "Alivio rápido y eficaz de los síntomas del resfriado y la gripe como dolor de cabeza, fiebre, congestión nasal, tos y dolor muscular."
+    },
+    "hero": {
+      "slides": [
+        {
+          "id": "slide-1",
+          "title": "Porque sentirte bien no puede esperar",
+          "ctaText": "Conoce nuestros productos",
+          "ctaPath": "product_cat/productos",
+          "bgImage": "/images/home/hero-slide-1-bg.webp",
+          "productImage": "/images/home/hero-slide-1-product.webp",
+          "productAlt": "SanaTos Mucus Relief Cough"
+        },
+        {
+          "id": "slide-2",
+          "title": "Rápido alivio para cuando más lo necesitan",
+          "ctaText": "Conoce nuestros productos",
+          "ctaPath": "product_cat/ninos-bebes",
+          "bgImage": "/images/home/hero-slide-2-bg.webp",
+          "productImage": "/images/home/hero-slide-2-product.webp",
+          "productAlt": "SanaTos Toddlers"
+        },
+        {
+          "id": "slide-3",
+          "title": "Rápido alivio para cuando más lo necesitan",
+          "ctaText": "Conoce nuestros productos",
+          "ctaPath": "product_cat/adultos",
+          "bgImage": "/images/home/hero-slide-3-bg.webp",
+          "productImage": "/images/home/hero-slide-3-product.webp",
+          "productAlt": "SanaTos X Fast Action"
+        },
+        {
+          "id": "slide-4",
+          "title": "Rápido alivio para cuando más lo necesitan",
+          "ctaText": "Conoce nuestros productos",
+          "ctaPath": "product_cat/ninos-bebes",
+          "bgImage": "/images/home/hero-slide-4-bg.webp",
+          "productImage": "/images/home/hero-slide-4-product.webp",
+          "productAlt": "SanaTos X Children"
+        }
+      ]
+    },
+    "categoriesSection": {
+      "title": "Encuentra el SanaTos ideal para ti y tu familia",
+      "subtitle": "Selecciona una categoría para ver los productos y descubre cómo SanaTos puede ayudar a aliviar cada síntoma"
+    },
+    "benefitsSection": {
+      "title": "Beneficios de usar SanaTos para aliviar la tos y la congestión",
+      "subtitle": "SanaTos ofrece una línea completa de medicamentos para la tos, gripe y resfriado sin receta, elaborados con ingredientes confiables y pensados para brindar alivio rápido y seguro, en todas las etapas de la vida.",
+      "items": [
+        {
+          "id": "ingredients",
+          "icon": "/images/home/benefit-ingredients.webp",
+          "label": "Ingredientes confiables"
+        },
+        {
+          "id": "fast-relief",
+          "icon": "/images/home/benefit-fast-relief.webp",
+          "label": "Alivio rápido"
+        },
+        {
+          "id": "family",
+          "icon": "/images/home/benefit-family.webp",
+          "label": "Para toda la familia"
+        },
+        {
+          "id": "multi-symptom",
+          "icon": "/images/home/benefit-multisymptom.webp",
+          "label": "Alivio multisíntoma"
+        },
+        {
+          "id": "flavors",
+          "icon": "/images/home/benefit-flavors.webp",
+          "label": "Sabores agradables"
+        }
+      ]
+    },
+    "familyBanner": {
+      "title": "Cuidado y alivio para cada miembro de la familia",
+      "subtitle": "Desde los más pequeños hasta los adultos, SanaTos tiene una solución para cada necesidad y momento del día.",
+      "image": "/images/home/family-products-lineup.webp",
+      "imageAlt": "Línea completa de productos SanaTos"
+    },
+    "qualitySection": {
+      "sealsImage": "/images/home/quality-seals.webp",
+      "sealsAlt": "Pharmadel y Certificación de Calidad",
+      "title": "Eficacia y seguridad garantizada",
+      "subtitle": "Cada fórmula de SanaTos es creada por Pharmadel, un laboratorio con más de 15 años de experiencia dedicado al cuidado de la salud y el bienestar familiar y garantizando productos que cumplen con los más altos estándares de calidad en EE.UU."
+    },
+    "storeLocator": {
+      "title": "Encuentra SanaTos en tu tienda más cercana",
+      "subtitle": "Ingresa tu código postal para ver los puntos de venta disponibles en tu zona",
+      "placeholder": "Ingresa tu código postal",
+      "buttonText": "Buscar",
+      "emptyMessage": "No se encontraron puntos de venta para ese código postal. Mostrando todas las tiendas disponibles.",
+      "viewAllLabel": "Tiendas disponibles"
+    },
+    "promoModal": {
+      "title": "SanaTos ya disponible en",
+      "logo": "/images/home/cvs-pharmacy-logo.png",
+      "logoAlt": "CVS Pharmacy",
+      "videoSrc": "/images/home/cvs-promo.mp4",
+      "closeLabel": "Cerrar anuncio"
+    },
+    "comparisonSection": {
+      "title": "Una línea completa adaptada a cada necesidad",
+      "subtitle": "SanaTos ofrece fórmulas pensadas para brindar alivio efectivo a toda la familia, desde los más pequeños hasta los adultos, con presentaciones que se ajustan a cada etapa del día y a distintos niveles de síntomas.",
+      "headers": {
+        "feature": "Característica",
+        "sanatos": "SanaTos",
+        "others": "Otras opciones comunes"
+      },
+      "rows": [
+        {
+          "feature": "Alivio rápido y prolongado",
+          "sanatos": { "status": "success", "text": "Hasta 12 horas" },
+          "others": { "status": "warning", "text": "Alivio temporal limitado" }
+        },
+        {
+          "feature": "Presentaciones para toda la familia",
+          "sanatos": { "status": "success", "text": "Bebés, niños y adultos" },
+          "others": { "status": "warning", "text": "Opciones limitadas por edad" }
+        },
+        {
+          "feature": "Opciones sin alcohol ni azúcar",
+          "sanatos": { "status": "success", "text": "Sí" },
+          "others": { "status": "warning", "text": "Varía según fórmula" }
+        },
+        {
+          "feature": "Fórmulas específicas para día y noche",
+          "sanatos": { "status": "success", "text": "Sí, sin sueño de día" },
+          "others": { "status": "error", "text": "Fórmulas genéricas" }
+        },
+        {
+          "feature": "Uso para congestión y tos seca",
+          "sanatos": { "status": "success", "text": "Cobertura completa" },
+          "others": { "status": "error", "text": "Enfoque parcial" }
+        },
+        {
+          "feature": "Sabores agradables y variados",
+          "sanatos": { "status": "success", "text": "Cereza, bayas, miel y limón" },
+          "others": { "status": "warning", "text": "Sabores fuertes o medicinales" }
+        },
+        {
+          "feature": "Fácil de dosificar",
+          "sanatos": { "status": "success", "text": "Incluye dosificador" },
+          "others": { "status": "warning", "text": "Depende de la presentación" }
+        },
+        {
+          "feature": "Respaldado por laboratorios certificados",
+          "sanatos": { "status": "success", "text": "Fabricado en EE.UU." },
+          "others": { "status": "warning", "text": "Estándares variables" }
+        },
+        {
+          "feature": "Calidad de farmacia",
+          "sanatos": { "status": "success", "text": "Certificación Pharmadel" },
+          "others": { "status": "error", "text": "Sin respaldo especializado" }
+        }
+      ]
+    }
+  },
+  "en": {
+    "seo": {
+      "title": "Home - Say goodbye to cough with SANATOS - PHARMADEL",
+      "description": "Fast and effective relief from cold and flu symptoms such as headache, fever, nasal congestion, cough, and muscle aches."
+    },
+    "hero": {
+      "slides": [
+        {
+          "id": "slide-1",
+          "title": "Because feeling good can't wait",
+          "ctaText": "Discover our products",
+          "ctaPath": "product_cat/products",
+          "bgImage": "/images/home/hero-slide-1-bg.webp",
+          "productImage": "/images/home/hero-slide-1-product.webp",
+          "productAlt": "SanaTos Mucus Relief Cough"
+        },
+        {
+          "id": "slide-2",
+          "title": "Fast relief for when they need it most",
+          "ctaText": "Discover our products",
+          "ctaPath": "product_cat/children-and-toddlers",
+          "bgImage": "/images/home/hero-slide-2-bg.webp",
+          "productImage": "/images/home/hero-slide-2-product.webp",
+          "productAlt": "SanaTos Toddlers"
+        },
+        {
+          "id": "slide-3",
+          "title": "Fast relief for when you need it most",
+          "ctaText": "Discover our products",
+          "ctaPath": "product_cat/adults",
+          "bgImage": "/images/home/hero-slide-3-bg.webp",
+          "productImage": "/images/home/hero-slide-3-product.webp",
+          "productAlt": "SanaTos X Fast Action"
+        },
+        {
+          "id": "slide-4",
+          "title": "Fast relief for when they need it most",
+          "ctaText": "Discover our products",
+          "ctaPath": "product_cat/children-and-toddlers",
+          "bgImage": "/images/home/hero-slide-4-bg.webp",
+          "productImage": "/images/home/hero-slide-4-product.webp",
+          "productAlt": "SanaTos X Children"
+        }
+      ]
+    },
+    "categoriesSection": {
+      "title": "Find the ideal SanaTos for you and your family",
+      "subtitle": "Select a category to view products and discover how SanaTos can help relieve each symptom"
+    },
+    "benefitsSection": {
+      "title": "Benefits of using SanaTos to relieve cough and congestion",
+      "subtitle": "SanaTos offers a complete line of over-the-counter cough, cold, and flu medicines made with trusted ingredients and designed to provide fast, safe relief at every stage of life.",
+      "items": [
+        {
+          "id": "ingredients",
+          "icon": "/images/home/benefit-ingredients.webp",
+          "label": "Trusted ingredients"
+        },
+        {
+          "id": "fast-relief",
+          "icon": "/images/home/benefit-fast-relief.webp",
+          "label": "Fast relief"
+        },
+        {
+          "id": "family",
+          "icon": "/images/home/benefit-family.webp",
+          "label": "For the whole family"
+        },
+        {
+          "id": "multi-symptom",
+          "icon": "/images/home/benefit-multisymptom.webp",
+          "label": "Multi-symptom relief"
+        },
+        {
+          "id": "flavors",
+          "icon": "/images/home/benefit-flavors.webp",
+          "label": "Pleasant flavors"
+        }
+      ]
+    },
+    "familyBanner": {
+      "title": "Care and relief for every member of the family",
+      "subtitle": "From the youngest to adults, SanaTos has a solution for every need and moment of the day.",
+      "image": "/images/home/family-products-lineup.webp",
+      "imageAlt": "Complete SanaTos product lineup"
+    },
+    "qualitySection": {
+      "sealsImage": "/images/home/quality-seals.webp",
+      "sealsAlt": "Pharmadel and Quality Certification",
+      "title": "Guaranteed efficacy and safety",
+      "subtitle": "Each SanaTos formula is created by Pharmadel, a laboratory with over 15 years of experience dedicated to family health and wellness, guaranteeing products that meet the highest quality standards in the US."
+    },
+    "storeLocator": {
+      "title": "Find SanaTos at your nearest store",
+      "subtitle": "Enter your ZIP code to see points of sale available in your area",
+      "placeholder": "Enter your ZIP code",
+      "buttonText": "Search",
+      "emptyMessage": "No stores found for that ZIP code. Showing all available locations.",
+      "viewAllLabel": "Available stores"
+    },
+    "promoModal": {
+      "title": "SanaTos now available at",
+      "logo": "/images/home/cvs-pharmacy-logo.png",
+      "logoAlt": "CVS Pharmacy",
+      "videoSrc": "/images/home/cvs-promo.mp4",
+      "closeLabel": "Close announcement"
+    },
+    "comparisonSection": {
+      "title": "A complete line adapted to every need",
+      "subtitle": "SanaTos offers formulas designed to provide effective relief for the whole family, from the youngest to adults, with presentations tailored to each stage of the day and different symptom levels.",
+      "headers": {
+        "feature": "Feature",
+        "sanatos": "SanaTos",
+        "others": "Other common options"
+      },
+      "rows": [
+        {
+          "feature": "Fast and long-lasting relief",
+          "sanatos": { "status": "success", "text": "Up to 12 hours" },
+          "others": { "status": "warning", "text": "Limited temporary relief" }
+        },
+        {
+          "feature": "Presentations for the whole family",
+          "sanatos": { "status": "success", "text": "Toddlers, kids & adults" },
+          "others": { "status": "warning", "text": "Limited age options" }
+        },
+        {
+          "feature": "Alcohol-free and sugar-free options",
+          "sanatos": { "status": "success", "text": "Yes" },
+          "others": { "status": "warning", "text": "Varies by formula" }
+        },
+        {
+          "feature": "Specific daytime and nighttime formulas",
+          "sanatos": { "status": "success", "text": "Yes, non-drowsy day" },
+          "others": { "status": "error", "text": "Generic formulas" }
+        },
+        {
+          "feature": "Use for congestion and dry cough",
+          "sanatos": { "status": "success", "text": "Complete coverage" },
+          "others": { "status": "error", "text": "Partial focus" }
+        },
+        {
+          "feature": "Pleasant and varied flavors",
+          "sanatos": { "status": "success", "text": "Cherry, berry, honey & lemon" },
+          "others": { "status": "warning", "text": "Strong medicinal taste" }
+        },
+        {
+          "feature": "Easy to dose",
+          "sanatos": { "status": "success", "text": "Dosing cup included" },
+          "others": { "status": "warning", "text": "Depends on presentation" }
+        },
+        {
+          "feature": "Backed by certified laboratories",
+          "sanatos": { "status": "success", "text": "Made in the USA" },
+          "others": { "status": "warning", "text": "Variable standards" }
+        },
+        {
+          "feature": "Pharmacy-grade quality",
+          "sanatos": { "status": "success", "text": "Pharmadel certified" },
+          "others": { "status": "error", "text": "No specialized backing" }
+        }
+      ]
+    }
+  }
+}

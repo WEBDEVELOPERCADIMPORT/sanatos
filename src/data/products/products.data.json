@@ -1,0 +1,1363 @@
+{
+  "products": {
+    "es": [
+      {
+        "id": "sanatos-daytime-relief-syrup",
+        "slug": "sanatos-daytime-relief-syrup",
+        "primary_category_id": "alivio-diurno-y-nocturno",
+        "category_ids": [
+          "alivio-diurno-y-nocturno",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0047.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos-jarabe-de-dia-6-fl-oz-177ml?_pos=1&_sid=8099fb2e7&_ss=r",
+        "name": "Sanatos Jarabe Día",
+        "short_description": "Alivio durante el día para el resfriado y la gripe",
+        "highlights": {
+          "headline": "Fórmula sin alcohol que alivia múltiples síntomas y no causa sueño.",
+          "bullets": [
+            "Multisintomas",
+            "No causa sueño",
+            "Hecho en Estados Unidos"
+          ]
+        },
+        "uses": [
+          "Alivio rápido y efectivo contra el resfriado y la gripe, ayudando a reducir la fiebre y aliviar dolores, dolor de cabeza, garganta y tos, para que sigas tu día sin interrupciones."
+        ],
+        "active_ingredients": [
+          "Acetaminofén 650 mg",
+          "Dextrometorfano HBr 20 mg"
+        ],
+        "directions": [
+          "Agite bien antes de usar.",
+          "Adultos y mayores de 12 años: 30 mL (2 cucharadas) cada 4 horas.",
+          "No exceda 6 dosis en 24 horas."
+        ],
+        "warnings": [
+          "No usar si está tomando otros medicamentos con acetaminofén. Mantenga fuera del alcance de los niños. Consulte a un médico si persisten los síntomas.Almacene en temperatura ambiente entre 59-86°F (15-30°C) no refrigerar."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "congestion",
+            "cough",
+            "fever",
+            "sore-throat"
+          ],
+          "format": "syrup",
+          "flavor": [],
+          "relief_type": []
+        }
+      },
+      {
+        "id": "sanatos-nighttime-relief-syrup",
+        "slug": "sanatos-nighttime-relief-syrup",
+        "primary_category_id": "alivio-diurno-y-nocturno",
+        "category_ids": [
+          "alivio-diurno-y-nocturno",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0049.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos-jarabe-de-noche-6-fl-oz-177ml?_pos=2&_sid=8099fb2e7&_ss=r",
+        "name": "Sanatos Jarabe Noche",
+        "short_description": "Alivio nocturno del resfriado y la gripe",
+        "highlights": {
+          "headline": "Fórmula para aliviar los síntomas del resfriado y favorecer el descanso.",
+          "bullets": [
+            "Multisintomas",
+            "Hecho en Estados Unidos",
+            "Ideal para usar antes de dormir"
+          ]
+        },
+        "uses": [
+          "Fórmula sin alcohol que ofrece alivio nocturno del resfriado y la gripe, ayudando a reducir la fiebre y calmar dolores, tos, escurrimiento nasal y estornudos, para un mejor descanso."
+        ],
+        "active_ingredients": [
+          "Acetaminofén 650 mg",
+          "Dextrometorfano HBr 30 mg",
+          "Succinato de doxilamina 12.5 mg"
+        ],
+        "directions": [
+          "Agite bien antes de usar.",
+          "Adultos y mayores de 12 años: 30 mL cada 6 horas.",
+          "No exceda 4 dosis en 24 horas."
+        ],
+        "warnings": [
+          "No usar si está tomando otros medicamentos con acetaminofén. No administrar a niños menores de 12 años. Mantener fuera del alcance de los niños. Consulte a un médico si persisten los síntomas.Almacene en temperatura ambiente entre 59-86°F (15-30°C) no refrigerar."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "body-pain",
+            "cough",
+            "fever",
+            "runny-nose",
+            "sore-throat"
+          ],
+          "format": "syrup",
+          "flavor": [],
+          "relief_type": []
+        }
+      },
+      {
+        "id": "sanatos-cold-multi-symptom",
+        "slug": "sanatos-cold-multi-symptom",
+        "primary_category_id": "dolor-y-fiebre",
+        "category_ids": [
+          "dolor-y-fiebre",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0089.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos-cold-multisintomas-pantalla-50x2?_pos=1&_sid=ed1595039&_ss=r",
+        "name": "Sanatos Cold Multi-Symptom Tablets",
+        "short_description": "Alivio completo para la tos, fiebre y gripe",
+        "highlights": {
+          "headline": "Cuatro acciones poderosas que trabajan juntas para ayudar a aliviar la fiebre, la tos, el dolor de cabeza y la congestión nasal.",
+          "bullets": [
+            "Aprobado por la FDA",
+            "Multisintoma",
+            "Acción rápida"
+          ]
+        },
+        "uses": [
+          "Alivio potente y rápido contra el resfriado y la gripe: reduce la fiebre, calma dolores, tos y garganta, y descongestiona la nariz al aflojar la flema para respirar mejor."
+        ],
+        "active_ingredients": [
+          "Acetaminofén 325 mg",
+          "Dextrometorfano HBr 15 mg",
+          "Guaifenesina 200 mg",
+          "Fenilefrina HCl 5 mg"
+        ],
+        "directions": [
+          "Adultos y mayores de 12 años: tomar 2 tabletas cada 6-8 horas en un periodo de 24 horas.",
+          "No exceder 8 tabletas en un periodo de 24 horas."
+        ],
+        "warnings": [
+          "No usar si está tomando otros medicamentos con acetaminofén.",
+          "No usar en menores de 12 años. Consulte a un médico si los síntomas persisten.",
+          "Almacene en temperatura ambiente entre 59-86°F (15-30°C) evitar el calor y la humedad excesiva."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "body-pain",
+            "congestion",
+            "cough",
+            "fever"
+          ],
+          "format": "tablets",
+          "flavor": [],
+          "relief_type": [
+            "multi-symptom"
+          ]
+        }
+      },
+      {
+        "id": "sanatos-fast-action",
+        "slug": "sanatos-fast-action",
+        "primary_category_id": "dolor-y-fiebre",
+        "category_ids": [
+          "dolor-y-fiebre",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0154.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos%C2%AE-x-jarabe-6-fl-oz-177-ml?_pos=4&_sid=f1ab36281&_ss=r",
+        "name": "Sanatos X Fast Action",
+        "short_description": "Alivio rápido contra los síntomas de la tos, fiebre y gripe",
+        "highlights": {
+          "headline": "Fórmula avanzada de acción inmediata para aliviar la fiebre, congestión y dolor de garganta.",
+          "bullets": [
+            "Hecho en Estados Unidos",
+            "Sin alcohol",
+            "Acción rápida"
+          ]
+        },
+        "uses": [
+          "Alivio potente y rápido contra el resfriado y la gripe: reduce la fiebre, calma dolores, tos y garganta, y descongestiona la nariz al aflojar la flema para respirar mejor."
+        ],
+        "active_ingredients": [
+          "Acetaminofén 650 mg",
+          "Dextrometorfano HBR 20 mg",
+          "Guaifenesina 400 mg",
+          "Fenilefrina HCl 10 mg"
+        ],
+        "directions": [
+          "Adultos y mayores de 12 años: 20 mL cada 4 horas.",
+          "No exceder 6 dosis en un periodo de 24 horas.",
+          "Para menores de 12 años consumir Sanatos X Childrens."
+        ],
+        "warnings": [
+          "No usar si está tomando otros medicamentos con acetaminofén. No usar en menores de 12 años. Consulte a un médico si los síntomas persisten. Almacene en temperatura ambiente entre 59-86°F (15-30°C) no refrigerar."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "congestion",
+            "fever",
+            "headache"
+          ],
+          "format": "syrup",
+          "flavor": [],
+          "relief_type": [
+            "fast-action"
+          ]
+        }
+      },
+      {
+        "id": "sanatos-turbo",
+        "slug": "sanatos-turbo",
+        "primary_category_id": "resfriado-y-gripe",
+        "category_ids": [
+          "resfriado-y-gripe",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0167.webp",
+        "amazon_url": "https://www.amazon.com/Sanatos-Congestion-Suppressant-Expectorant-Decongestant/dp/B0DWG4HPLV/ref=sr_1_1_sspa?crid=2MJ1YBXBIDWXI&dib=eyJ2IjoiMSJ9.c1zBz_ybgQOsa0MlJoaB-Q.luyCgTiF-5_JnWbdsk8YRnXMUKqP3BfFBJfRVi4XQ38&dib_tag=se&keywords=Sanatos%2BTurbo&qid=1764365054&s=hpc&sprefix=sanatos%2Bturbo%2Chpc%2C221&sr=1-1-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1",
+        "vas_al_super_url": "",
+        "name": "Sanatos Turbo",
+        "short_description": "Poderoso descongestionador nasal",
+        "highlights": {
+          "headline": "Formula altamente eficiente para aliviar la congestion nasal.",
+          "bullets": [
+            "Fuerza Maxima",
+            "Fabricado en Estados Unidos",
+            "Sin Alcohol"
+          ]
+        },
+        "uses": [
+          "Brinda alivio temporal de la congestión causada por resfriado, gripe y alergias respiratorias, ayudando a respirar mejor combatiendo la gripe."
+        ],
+        "active_ingredients": [
+          "Dextrometorfano HBr 20 mg",
+          "Guaifenesina 400 mg",
+          "Fenilefrina HCl 10 mg"
+        ],
+        "directions": [
+          "Adultos y mayores de 12 años: 10 mL cada 6 horas.",
+          "No exceda 4 dosis al día."
+        ],
+        "warnings": [
+          "No administrar a menores de 12 años. Evite combinar con otros antitusivos."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "congestion",
+            "cough"
+          ],
+          "format": "syrup",
+          "flavor": [],
+          "relief_type": [
+            "multi-symptom"
+          ]
+        }
+      },
+      {
+        "id": "sanatos-pm-nighttime-tea",
+        "slug": "sanatos-pm-nighttime-tea",
+        "primary_category_id": "alivio-diurno-y-nocturno",
+        "category_ids": [
+          "alivio-diurno-y-nocturno",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0191.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos-te-nocturno-6-paquetes-de-limon-miel-copia?_pos=2&_sid=ca8be2e9f&_ss=r",
+        "name": "Sanatos PM Té Nocturno",
+        "short_description": "Alivio nocturno del resfriado y la gripe",
+        "highlights": {
+          "headline": "Fórmula desarrollada para aliviar los síntomas del resfriado y acompañar el descanso nocturno.",
+          "bullets": [
+            "Alivio nocturno",
+            "Ideal antes de dormir",
+            "Formula Potente"
+          ]
+        },
+        "uses": [
+          "Brinda alivio nocturno del resfriado y la gripe, ayudando a reducir la fiebre y aliviar dolores, dolor de cabeza y garganta, además de calmar la tos, la congestión y la secreción nasal, para una noche más tranquila."
+        ],
+        "active_ingredients": [
+          "Acetaminofén 650 mg",
+          "Difenhidramina HCI 25 mg",
+          "Fenilefrina HCl 10 mg"
+        ],
+        "directions": [
+          "Adultos y mayores de 12 años: 1 sobre cada 4 horas.",
+          "No exceder 6 dosis en un periodo de 24 horas."
+        ],
+        "warnings": [
+          "No usar si está tomando otros medicamentos con acetaminofén. No administrar a niños menores de 12 años. Mantener fuera del alcance de los niños. Consulte a un médico si persisten los síntomas.Almacene en temperatura ambiente entre 68-77°F (20-25°C). No use si el sobre esta perforado o roto."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "congestion",
+            "cough",
+            "fever",
+            "headache",
+            "sore-throat"
+          ],
+          "format": "tea",
+          "flavor": [
+            "eucalyptus",
+            "honey",
+            "lemon"
+          ],
+          "relief_type": []
+        }
+      },
+      {
+        "id": "sanatos-am-daytime-tea",
+        "slug": "sanatos-am-daytime-tea",
+        "primary_category_id": "alivio-diurno-y-nocturno",
+        "category_ids": [
+          "alivio-diurno-y-nocturno",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0190.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos-te-dia-de-6-paquetes-sabor-a-bayas-copia?srsltid=AfmBOornZu4CvxCsChM_I_-27OIBWwa-ErGIR0o1uyzIJjY5tCKTphD9",
+        "name": "Sanatos AM Té Diurno",
+        "short_description": "Alivio durante el día para el resfriado y la gripe",
+        "highlights": {
+          "headline": "Fórmula desarrollada para aliviar los síntomas del resfriado mientras continúas tu día.",
+          "bullets": [
+            "Alivio diurno",
+            "Ideal para el día",
+            "Formula Potente"
+          ]
+        },
+        "uses": [
+          "Brinda alivio efectivo contra el resfriado y la gripe, ayudando a reducir la fiebre y aliviar dolores leves, dolor de cabeza y garganta, además de calmar la tos y la congestión nasal."
+        ],
+        "active_ingredients": [
+          "Acetaminofén 650 mg",
+          "Dextrometorfano HBr 20 mg",
+          "Fenilefrina HCl 10 mg"
+        ],
+        "directions": [
+          "Adultos y mayores de 12 años: 1 sobre cada 4 horas.",
+          "No exceder 6 dosis en un periodo de 24 horas."
+        ],
+        "warnings": [
+          "No usar si está tomando otros medicamentos con acetaminofén. No administrar a niños menores de 12 años. Mantener fuera del alcance de los niños. Consulte a un médico si persisten los síntomas.Almacene en temperatura ambiente entre 68-77°F (20-25°C). No use si el sobre esta perforado o roto."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "congestion",
+            "cough",
+            "fever",
+            "headache",
+            "sore-throat"
+          ],
+          "format": "tea",
+          "flavor": [
+            "chamomile"
+          ],
+          "relief_type": []
+        }
+      },
+      {
+        "id": "sanatos-boost",
+        "slug": "sanatos-boost",
+        "primary_category_id": "resfriado-y-gripe",
+        "category_ids": [
+          "resfriado-y-gripe",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0168.jpg",
+        "amazon_url": "https://www.amazon.com/Sanatos-Expectorant-Suppressant-Fast-Acting-Congestion/dp/B0DWG1LHTN/ref=sr_1_1?crid=DH0YS4E69FA4&dib=eyJ2IjoiMSJ9.iV818boRbY8diYOyG6g51A.FvOB0Ii7fVhevAUF91Hp-AsLBsqUn5J5-y30hqeF0y4&dib_tag=se&keywords=Sanatos+Boost&qid=1764365077&s=hpc&sprefix=sanatos+boost%2Chpc%2C196&sr=1-1",
+        "vas_al_super_url": "",
+        "name": "Sanatos Boost",
+        "short_description": "Eficiente expectorante para la tos",
+        "highlights": {
+          "headline": "Formula podereosa para expectorar y suprimir la tos.",
+          "bullets": [
+            "Fuerza Maxima",
+            "Fabricado en Estados Unidos",
+            "Sin Alcohol"
+          ]
+        },
+        "uses": [
+          "Afloja la flema y suprime la tos, brindando alivio temporal del resfriado y la gripe, calmando la irritación de la garganta y los bronquios."
+        ],
+        "active_ingredients": [
+          "Dextrometorfano HBr 20 mg",
+          "Guaifenesina 400 mg"
+        ],
+        "directions": [
+          "Adultos y mayores de 12 años: 10 mL cada 6 horas.",
+          "No exceder 4 dosis en 24 horas."
+        ],
+        "warnings": [
+          "No administrar a menores de 12 años. No combinar con otros productos con cafeína."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "cold",
+            "congestion",
+            "fever"
+          ],
+          "format": "syrup",
+          "flavor": [],
+          "relief_type": []
+        }
+      },
+      {
+        "id": "sanatos-multi-symptom-daytime-capsules",
+        "slug": "sanatos-multi-symptom-daytime-capsules",
+        "primary_category_id": "alivio-diurno-y-nocturno",
+        "category_ids": [
+          "alivio-diurno-y-nocturno",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0120.webp",
+        "amazon_url": "https://www.amazon.com/Sanatos-Daytime-Relief-Gelcaps-Dextromethorphan/dp/B0DY87FJH5",
+        "vas_al_super_url": "",
+        "name": "Sanatos Multi-Symptom Daytime Gels Capsules",
+        "short_description": "Alivio durante el día para el resfriado y la gripe",
+        "highlights": {
+          "headline": "Fórmula diseñadas para aliviar los síntomas del resfriado sin afectar tu rutina diaria o el descanso nocturno.",
+          "bullets": [
+            "Alivio diurno",
+            "Acción rápida",
+            "Hecho en Estados Unidos"
+          ]
+        },
+        "uses": [
+          "Ofrece alivio rápido del resfriado y la gripe: reduce la fiebre, alivia dolores, tos y congestión nasal, para que sigas tu día sin parar."
+        ],
+        "active_ingredients": [
+          "Acetaminofén 325 mg",
+          "Dextrometorfano HBr 10 mg",
+          "Fenilefrina HCl 5 mg"
+        ],
+        "directions": [
+          "Adultos y mayores de 12 años: 2 cápsulas cada 4 horas.",
+          "No exceder 6 dosis en un periodo de 24 horas."
+        ],
+        "warnings": [
+          "No usar si está tomando otros medicamentos con acetaminofén. No administrar a niños menores de 12 años. Mantener fuera del alcance de los niños. Consulte a un médico si persisten los síntomas.Almacene en temperatura ambiente entre 68-77°F (20-25°C). No use si la lámina del empaque del blíster está perforada o rasgada"
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [],
+          "format": "capsules",
+          "flavor": [],
+          "relief_type": [
+            "multi-symptom"
+          ]
+        }
+      },
+      {
+        "id": "sanatos-multi-symptom-nighttime-capsules",
+        "slug": "sanatos-multi-symptom-nighttime-capsules",
+        "primary_category_id": "alivio-diurno-y-nocturno",
+        "category_ids": [
+          "alivio-diurno-y-nocturno",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0121.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos%C2%AE-alivio-nocturno-8-gelcaps?_pos=1&_sid=a0a375e6b&_ss=r",
+        "name": "Sanatos Multi-Symptom Nighttime Gels Capsules",
+        "short_description": "Alivio nocturno del resfriado y la gripe",
+        "highlights": {
+          "headline": "Fórmula diseñadas para aliviar los síntomas del resfriado promoviendo el descanso nocturno.",
+          "bullets": [
+            "Alivio nocturno",
+            "Promueve el descanso",
+            "Hecho en Estados Unidos"
+          ]
+        },
+        "uses": [
+          "Brinda alivio nocturno del resfriado y la gripe, ayudando a reducir la fiebre y aliviar dolores, tos, secreción nasal, estornudos y molestias por alergias, para un descanso más tranquilo."
+        ],
+        "active_ingredients": [
+          "Acetaminofén 325 mg",
+          "Dextrometorfano HBr 15 mg",
+          "Succinato de doxilamina 6.25 mg"
+        ],
+        "directions": [
+          "Adultos y mayores de 12 años: 2 cápsulas cada 6 horas.",
+          "No exceder 4 dosis en un periodo de 24 horas."
+        ],
+        "warnings": [
+          "No usar si está tomando otros medicamentos con acetaminofén. No administrar a niños menores de 12 años. Mantener fuera del alcance de los niños. Consulte a un médico si persisten los síntomas.Almacene en temperatura ambiente entre 68-77°F (20-25°C). No use si la lámina del empaque del blíster está perforada o rasgada"
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [],
+          "format": "capsules",
+          "flavor": [],
+          "relief_type": [
+            "multi-symptom"
+          ]
+        }
+      },
+      {
+        "id": "sanatos-x-children",
+        "slug": "sanatos-x-children",
+        "primary_category_id": "ninos-y-bebes",
+        "category_ids": [
+          "ninos-y-bebes",
+          "productos"
+        ],
+        "audience": "kids",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/14-0115.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos-x-children-4oz?_pos=1&_sid=bd6fca66b&_ss=r",
+        "name": "Sanatos X Children",
+        "short_description": "Alivio para fiebre y multisíntoma de acción rápida",
+        "highlights": {
+          "headline": "Combate los síntomas de la tos, gripe y la fiebre en niños mayores de 6 años.",
+          "bullets": [
+            "Rapida acción",
+            "Fabricado en Estados Unidos",
+            "Sabor berry agradable"
+          ]
+        },
+        "uses": [
+          "Reduce la fiebre, expectorante y descongestionante nasal."
+        ],
+        "active_ingredients": [
+          "Acetaminofén 325 mg",
+          "Dextrometorfano HBr 10 mg",
+          "Guaifenesina 200 mg",
+          "Fenilefrina HCl 5 mg"
+        ],
+        "directions": [
+          "Niños de 6 a 12 años: 10 mL cada 4 horas.",
+          "No usar en menores de 6 años.",
+          "No exceder 5 dosis al día."
+        ],
+        "warnings": [
+          "Mantenga fuera del alcance de los niños.",
+          "No usar en niños menores de 6 años. Mantenga fuera del alcance de los niños.",
+          "Consulte al pediatra si los síntomas persisten. Almacene entre 59-86°F (15-30°C)."
+        ],
+        "filters": {
+          "age": [
+            "6+"
+          ],
+          "symptoms": [
+            "cough",
+            "fever"
+          ],
+          "format": "syrup",
+          "flavor": [
+            "berries"
+          ],
+          "relief_type": []
+        }
+      },
+      {
+        "id": "sanatos-children",
+        "slug": "sanatos-children",
+        "primary_category_id": "ninos-y-bebes",
+        "category_ids": [
+          "ninos-y-bebes",
+          "productos"
+        ],
+        "audience": "kids",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/14-0072.webp",
+        "amazon_url": "https://www.amazon.com/SANATOS-Childrens-Congestion-Non-Drowsy-Alcohol-Free/dp/B016CAQ5FK/ref=sr_1_1_sspa?crid=2T4DRLELZNA8G&keywords=sanatos+children+pharmandel&qid=1764364856&refresh=1&sprefix=sanatos+children+pharmadel%2Caps%2C217&sr=8-1-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&psc=1",
+        "vas_al_super_url": "",
+        "name": "SanaTos Children",
+        "short_description": "Alivio confiable contra la tos y la congestión",
+        "highlights": {
+          "headline": "Fórmula recomendada segura y efectiva para la tos y congestión en niños.",
+          "bullets": [
+            "Sin Alcohol y no provoca sueño",
+            "Fabricado en Estados Unidos",
+            "Apto para mayores de 2 años"
+          ]
+        },
+        "uses": [
+          "Alivia la tos y expulsa el moco en el pecho."
+        ],
+        "active_ingredients": [
+          "Dextrometorfano 5 mg",
+          "Guaifenesina 100 mg"
+        ],
+        "directions": [
+          "Niños de 2 a 6 años: ½–1 cucharadita cada 4 horas.",
+          "Niños de 6 a 12 años: 1–2 cucharaditas cada 4 horas",
+          "Menores de 2 años: consultar al médico.",
+          "No exceda 6 dosis en 24 horas."
+        ],
+        "warnings": [
+          "Mantenga fuera del alcance de los niños. Consulte al pediatra si los síntomas persisten. Almacene entre 68-77°F (20-25°C)."
+        ],
+        "filters": {
+          "age": [
+            "2-6"
+          ],
+          "symptoms": [
+            "congestion",
+            "cough"
+          ],
+          "format": "syrup",
+          "flavor": [
+            "cherry"
+          ],
+          "relief_type": []
+        }
+      },
+      {
+        "id": "sanatos-toddlers",
+        "slug": "sanatos-toddlers",
+        "primary_category_id": "ninos-y-bebes",
+        "category_ids": [
+          "ninos-y-bebes",
+          "productos"
+        ],
+        "audience": "kids",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0136.webp",
+        "amazon_url": "https://www.amazon.com/SANATOS-Dextrometorfano-Guaifenesina-Non-Drowsy-Alcohol-Free/dp/B0BQJT9LPK?ref_=ast_sto_dp&th=1",
+        "vas_al_super_url": "",
+        "name": "SanaTos Toddlers",
+        "short_description": "Alivio suave y eficaz para los más pequeños",
+        "highlights": {
+          "headline": "Fórmula recomendada para aliviar la tos y la congestión en niños pequeños.",
+          "bullets": [
+            "Sin Alcohol y no provoca sueño",
+            "Fabricado en Estados Unidos",
+            "Apto para mayores de 2 años"
+          ]
+        },
+        "uses": [
+          "Alivia la tos y ayuda a expulsar el moco en el pecho."
+        ],
+        "active_ingredients": [
+          "Dextrometorfano 2.5 mg",
+          "Guaifenesina 50 mg"
+        ],
+        "directions": [
+          "Agite bien antes de usar.",
+          "Administrar 2.5 mL cada 4 horas a niños de 2 a 6 años.",
+          "No exceda 6 dosis en 24 horas."
+        ],
+        "warnings": [
+          "Mantenga fuera del alcance de los niños. No administrar a niños menores de 2 años sin indicación médica. Almacene entre 59-86°F (15-30°C). No refrigerar."
+        ],
+        "filters": {
+          "age": [
+            "0-2"
+          ],
+          "symptoms": [
+            "congestion",
+            "cough"
+          ],
+          "format": "syrup",
+          "flavor": [
+            "cherry"
+          ],
+          "relief_type": []
+        }
+      }
+    ],
+    "en": [
+      {
+        "id": "sanatos-daytime-relief-syrup",
+        "slug": "sanatos-daytime-relief-syrup",
+        "primary_category_id": "alivio-diurno-y-nocturno",
+        "category_ids": [
+          "alivio-diurno-y-nocturno",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0047.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos-jarabe-de-dia-6-fl-oz-177ml?_pos=1&_sid=8099fb2e7&_ss=r",
+        "name": "Sanatos Daytime Relief Syrup",
+        "short_description": "Daytime relief for cold and flu",
+        "highlights": {
+          "headline": "Alcohol-free formula that delivers multi-symptom relief without causing drowsiness",
+          "bullets": [
+            "Multi-symptom relief",
+            "Non-drowsy",
+            "Made in the USA"
+          ]
+        },
+        "uses": [
+          "Fast, effective relief for cold and flu, helping reduce fever and ease aches, headache, sore throat, and cough, so you can keep going without interruptions."
+        ],
+        "active_ingredients": [
+          "Acetaminophen 650 mg",
+          "Dextromethorphan HBr 20 mg"
+        ],
+        "directions": [
+          "Shake well before use.",
+          "Adults and children 12 years and over: 30 mL (2 tablespoons) every 4 hours.",
+          "Do not exceed 6 doses in 24 hours."
+        ],
+        "warnings": [
+          "Do not use if you are taking other medications containing acetaminophen. Keep out of reach of children. Ask a doctor if symptoms persist. Store at room temperature between 59–86°F (15–30°C). Do not refrigerate."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "congestion",
+            "cough",
+            "fever",
+            "sore-throat"
+          ],
+          "format": "syrup",
+          "flavor": [],
+          "relief_type": []
+        }
+      },
+      {
+        "id": "sanatos-nighttime-relief-syrup",
+        "slug": "sanatos-nighttime-relief-syrup",
+        "primary_category_id": "alivio-diurno-y-nocturno",
+        "category_ids": [
+          "alivio-diurno-y-nocturno",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0049.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos-jarabe-de-noche-6-fl-oz-177ml?_pos=2&_sid=8099fb2e7&_ss=r",
+        "name": "Sanatos Nighttime Relief Syrup",
+        "short_description": "Nighttime relief for cold and flu",
+        "highlights": {
+          "headline": "Formula designed to help relieve cold symptoms and promote restful sleep",
+          "bullets": [
+            "Multi-symptom relief",
+            "Made in the USA",
+            "Perfect for nighttime use before bedtime"
+          ]
+        },
+        "uses": [
+          "Alcohol-free formula that delivers nighttime cold and flu relief, helping reduce fever and soothe aches, cough, runny nose, and sneezing for better rest."
+        ],
+        "active_ingredients": [
+          "Acetaminophen 650 mg",
+          "Dextromethorphan HBr 30 mg",
+          "Doxylamine Succinate 12.5 mg"
+        ],
+        "directions": [
+          "Shake well before use.",
+          "Adults and children 12+: 30 mL every 6 hours.",
+          "Do not exceed 4 doses in 24 hours."
+        ],
+        "warnings": [
+          "Do not use if you are taking other medications containing acetaminophen. Do not give to children under 12 years. Keep out of reach of children. Ask a doctor if symptoms persist. Store at room temperature between 59–86°F (15–30°C). Do not refrigerate."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "body-pain",
+            "cough",
+            "fever",
+            "runny-nose",
+            "sore-throat"
+          ],
+          "format": "syrup",
+          "flavor": [],
+          "relief_type": []
+        }
+      },
+      {
+        "id": "sanatos-cold-multi-symptom",
+        "slug": "sanatos-cold-multi-symptom",
+        "primary_category_id": "dolor-y-fiebre",
+        "category_ids": [
+          "dolor-y-fiebre",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0089.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos-cold-multisintomas-pantalla-50x2?_pos=1&_sid=ed1595039&_ss=r",
+        "name": "Sanatos Cold Multi-Symptom Tablets",
+        "short_description": "Complete relief for cough, fever, and flu",
+        "highlights": {
+          "headline": "Four powerful actions working together to help relieve fever, cough, headache, and nasal congestion",
+          "bullets": [
+            "Approved by FDA",
+            "Multi-symptom relief",
+            "Fast-acting relief"
+          ]
+        },
+        "uses": [
+          "Powerful, fast-acting relief for cold and flu, helps reduce fever, ease aches, cough, and sore throat, and clear nasal congestion by loosening mucus so you can breathe easier."
+        ],
+        "active_ingredients": [
+          "Acetaminophen 325 mg",
+          "Dextromethorphan HBr 15 mg",
+          "Guaifenesin 200 mg",
+          "Phenylephrine HCl 5 mg"
+        ],
+        "directions": [
+          "Adults and children 12 years and over: take 2 tablets every 6–8 hours within a 24-hour period. • Do not exceed 8 tablets within 24 hours."
+        ],
+        "warnings": [
+          "Do not use if you are taking other medications containing acetaminophen. Not for use in children under 12 years. Ask a doctor if symptoms persist. Store at room temperature between 59–86°F (15–30°C). Avoid excessive heat and humidity."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "body-pain",
+            "congestion",
+            "cough",
+            "fever"
+          ],
+          "format": "tablets",
+          "flavor": [],
+          "relief_type": [
+            "multi-symptom"
+          ]
+        }
+      },
+      {
+        "id": "sanatos-fast-action",
+        "slug": "sanatos-fast-action",
+        "primary_category_id": "dolor-y-fiebre",
+        "category_ids": [
+          "dolor-y-fiebre",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0154.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos%C2%AE-x-jarabe-6-fl-oz-177-ml?_pos=4&_sid=f1ab36281&_ss=r",
+        "name": "Sanatos X Fast Action",
+        "short_description": "Fast relief from cough, fever, and flu symptoms",
+        "highlights": {
+          "headline": "Advanced, fast-acting formula designed to help relieve fever, nasal congestion, sore throat, and cough",
+          "bullets": [
+            "Made in the USA",
+            "Alcohol-free",
+            "Fast-acting relief"
+          ]
+        },
+        "uses": [
+          "Powerful, fast-acting relief for cold and flu, helps reduce fever, ease aches, cough, and sore throat, and clear nasal congestion by loosening mucus so you can breathe easier."
+        ],
+        "active_ingredients": [
+          "Acetaminophen 650 mg",
+          "Dextromethorphan HBr 20 mg",
+          "Guaifenesin 400 mg",
+          "Phenylephrine HCl 10 mg"
+        ],
+        "directions": [
+          "Adults and children 12 years and over: 20 mL every 4 hours.",
+          "Do not exceed 6 doses within a 24-hour period.",
+          "For children under 12 years, use SanaTos X Children’s."
+        ],
+        "warnings": [
+          "Do not use if you are taking other medications containing acetaminophen. Not for use in children under 12 years. Ask a doctor if symptoms persist. Store at room temperature between 59–86°F (15–30°C). Do not refrigerate."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "congestion",
+            "fever",
+            "headache"
+          ],
+          "format": "syrup",
+          "flavor": [],
+          "relief_type": [
+            "fast-action"
+          ]
+        }
+      },
+      {
+        "id": "sanatos-turbo",
+        "slug": "sanatos-turbo",
+        "primary_category_id": "resfriado-y-gripe",
+        "category_ids": [
+          "resfriado-y-gripe",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0167.webp",
+        "amazon_url": "https://www.amazon.com/Sanatos-Congestion-Suppressant-Expectorant-Decongestant/dp/B0DWG4HPLV/ref=sr_1_1_sspa?crid=2MJ1YBXBIDWXI&dib=eyJ2IjoiMSJ9.c1zBz_ybgQOsa0MlJoaB-Q.luyCgTiF-5_JnWbdsk8YRnXMUKqP3BfFBJfRVi4XQ38&dib_tag=se&keywords=Sanatos%2BTurbo&qid=1764365054&s=hpc&sprefix=sanatos%2Bturbo%2Chpc%2C221&sr=1-1-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1",
+        "vas_al_super_url": "",
+        "name": "Sanatos Turbo",
+        "short_description": "Powerful nasal decongestant",
+        "highlights": {
+          "headline": "Highly effective formula designed to help relieve nasal congestion",
+          "bullets": [
+            "Maximum strength",
+            "Made in the USA",
+            "Alcohol-free"
+          ]
+        },
+        "uses": [
+          "Helps provide temporary relief from congestion caused by colds, flu, and respiratory allergies."
+        ],
+        "active_ingredients": [
+          "Dextromethorphan HBr 20 mg",
+          "Guaifenesin 400 mg",
+          "Phenylephrine HCl 10 mg"
+        ],
+        "directions": [
+          "Adults and children 12+: 10 mL every 6 hours.",
+          "Do not exceed 4 doses per day."
+        ],
+        "warnings": [
+          "Do not give to children under 12 years. Avoid combining with other cough suppressants"
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "congestion",
+            "cough"
+          ],
+          "format": "syrup",
+          "flavor": [],
+          "relief_type": [
+            "multi-symptom"
+          ]
+        }
+      },
+      {
+        "id": "sanatos-pm-nighttime-tea",
+        "slug": "sanatos-pm-nighttime-tea",
+        "primary_category_id": "alivio-diurno-y-nocturno",
+        "category_ids": [
+          "alivio-diurno-y-nocturno",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0191.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos-te-nocturno-6-paquetes-de-limon-miel-copia?_pos=2&_sid=ca8be2e9f&_ss=r",
+        "name": "Sanatos PM Nighttime Tea",
+        "short_description": "Nighttime relief for cold and flu",
+        "highlights": {
+          "headline": "Formula developed to help relieve cold symptoms and support nighttime rest",
+          "bullets": [
+            "Nighttime relief",
+            "Perfect for use before bedtime",
+            "High-strength formula"
+          ]
+        },
+        "uses": [
+          "Delivers nighttime cold and flu relief, helping reduce fever and ease aches, headache, and sore throat, while soothing cough, congestion, and runny nose for a more peaceful night."
+        ],
+        "active_ingredients": [
+          "Acetaminophen 650 mg",
+          "Diphenhydramine HCl 25 mg",
+          "Phenylephrine HCl 10 mg"
+        ],
+        "directions": [
+          "Adults and children 12 years and over: 1 packet every 4 hours.",
+          "Do not exceed 6 doses within a 24-hour period."
+        ],
+        "warnings": [
+          "Do not use if you are taking other medications containing acetaminophen. Do not give to children under 12 years. Keep out of reach of children. Ask a doctor if symptoms persist. Store at room temperature between 68–77°F (20–25°C). Do not use if the packet is punctured or torn."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "congestion",
+            "cough",
+            "fever",
+            "headache",
+            "sore-throat"
+          ],
+          "format": "tea",
+          "flavor": [
+            "eucalyptus",
+            "honey",
+            "lemon"
+          ],
+          "relief_type": []
+        }
+      },
+      {
+        "id": "sanatos-am-daytime-tea",
+        "slug": "sanatos-am-daytime-tea",
+        "primary_category_id": "alivio-diurno-y-nocturno",
+        "category_ids": [
+          "alivio-diurno-y-nocturno",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0190.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos-te-dia-de-6-paquetes-sabor-a-bayas-copia?srsltid=AfmBOornZu4CvxCsChM_I_-27OIBWwa-ErGIR0o1uyzIJjY5tCKTphD9",
+        "name": "Sanatos AM Daytime Tea",
+        "short_description": "Daytime relief for cold and flu",
+        "highlights": {
+          "headline": "Formula developed to help relieve cold symptoms while you go about your day",
+          "bullets": [
+            "Daytime relief",
+            "Designed for all-day use",
+            "High-strength formula"
+          ]
+        },
+        "uses": [
+          "Delivers effective cold and flu relief, helping reduce fever and ease minor aches, headache, and sore throat, while also soothing cough and nasal congestion."
+        ],
+        "active_ingredients": [
+          "Acetaminophen 650 mg",
+          "Dextromethorphan HBr 20 mg",
+          "Phenylephrine HCl 10 mg"
+        ],
+        "directions": [
+          "Adults and children 12 years and over: 1 packet every 4 hours.",
+          "Do not exceed 6 doses within a 24-hour period."
+        ],
+        "warnings": [
+          "Do not use if you are taking other medications containing acetaminophen. Do not give to children under 12 years. Keep out of reach of children. Ask a doctor if symptoms persist. Store at room temperature between 68–77°F (20–25°C). Do not use if the packet is punctured or torn."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "congestion",
+            "cough",
+            "fever",
+            "headache",
+            "sore-throat"
+          ],
+          "format": "tea",
+          "flavor": [
+            "chamomile"
+          ],
+          "relief_type": []
+        }
+      },
+      {
+        "id": "sanatos-boost",
+        "slug": "sanatos-boost",
+        "primary_category_id": "resfriado-y-gripe",
+        "category_ids": [
+          "resfriado-y-gripe",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0168.jpg",
+        "amazon_url": "https://www.amazon.com/Sanatos-Expectorant-Suppressant-Fast-Acting-Congestion/dp/B0DWG1LHTN/ref=sr_1_1?crid=DH0YS4E69FA4&dib=eyJ2IjoiMSJ9.iV818boRbY8diYOyG6g51A.FvOB0Ii7fVhevAUF91Hp-AsLBsqUn5J5-y30hqeF0y4&dib_tag=se&keywords=Sanatos+Boost&qid=1764365077&s=hpc&sprefix=sanatos+boost%2Chpc%2C196&sr=1-1",
+        "vas_al_super_url": "",
+        "name": "Sanatos Boost",
+        "short_description": "Effective expectorant for cough relief",
+        "highlights": {
+          "headline": "Powerful formula designed to help loosen mucus and suppress cough",
+          "bullets": [
+            "Maximum strength",
+            "Made in the USA",
+            "Alcohol-free"
+          ]
+        },
+        "uses": [
+          "Helps loosen mucus and suppress cough, providing temporary relief from cold and flu while soothing throat and bronchial irritation."
+        ],
+        "active_ingredients": [
+          "Dextromethorphan HBr 20 mg",
+          "Guaifenesin 400 mg"
+        ],
+        "directions": [
+          "Adults and children 12 years and over: 10 mL every 6 hours",
+          "Do not exceed 4 doses in 24 hours."
+        ],
+        "warnings": [
+          "Do not give to children under 12 years. Do not combine with other caffeine-containing products"
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [
+            "cold",
+            "congestion",
+            "fever"
+          ],
+          "format": "syrup",
+          "flavor": [],
+          "relief_type": []
+        }
+      },
+      {
+        "id": "sanatos-multi-symptom-daytime-capsules",
+        "slug": "sanatos-multi-symptom-daytime-capsules",
+        "primary_category_id": "alivio-diurno-y-nocturno",
+        "category_ids": [
+          "alivio-diurno-y-nocturno",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0120.webp",
+        "amazon_url": "https://www.amazon.com/Sanatos-Daytime-Relief-Gelcaps-Dextromethorphan/dp/B0DY87FJH5",
+        "vas_al_super_url": "",
+        "name": "Sanatos Multi-Symptom Daytime Gels Capsules",
+        "short_description": "Daytime relief for cold and flu",
+        "highlights": {
+          "headline": "Formula designed to help relieve cold symptoms without disrupting your daily routine or nighttime rest",
+          "bullets": [
+            "Daytime relief",
+            "Fast-acting",
+            "Made in the USA"
+          ]
+        },
+        "uses": [
+          "Delivers fast cold and flu relief, helping reduce fever and ease aches, cough, and nasal congestion, so you can keep moving through your day."
+        ],
+        "active_ingredients": [
+          "Acetaminophen 325 mg",
+          "Dextromethorphan HBr 10 mg",
+          "Phenylephrine HCl 5 mg"
+        ],
+        "directions": [
+          "Adults and children 12 years and over: take 2 capsules every 4 hours. • Do not exceed 6 doses within a 24-hour period."
+        ],
+        "warnings": [
+          "Do not use if you are taking other medications containing acetaminophen. Do not give to children under 12 years. Keep out of reach of children. Ask a doctor if symptoms persist. Store at room temperature between 68–77°F (20–25°C). Do not use if the blister package seal is broken or torn."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [],
+          "format": "capsules",
+          "flavor": [],
+          "relief_type": [
+            "multi-symptom"
+          ]
+        }
+      },
+      {
+        "id": "sanatos-multi-symptom-nighttime-capsules",
+        "slug": "sanatos-multi-symptom-nighttime-capsules",
+        "primary_category_id": "alivio-diurno-y-nocturno",
+        "category_ids": [
+          "alivio-diurno-y-nocturno",
+          "adultos",
+          "productos"
+        ],
+        "audience": "adults",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0121.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos%C2%AE-alivio-nocturno-8-gelcaps?_pos=1&_sid=a0a375e6b&_ss=r",
+        "name": "Sanatos Multi-Symptom Nighttime Gels Capsules",
+        "short_description": "Nighttime relief for cold and flu.",
+        "highlights": {
+          "headline": "Formula designed to help relieve cold symptoms while promoting nighttime rest",
+          "bullets": [
+            "Nighttime relief",
+            "Promotes rest",
+            "Made in the USA"
+          ]
+        },
+        "uses": [
+          "Delivers nighttime cold and flu relief, helping reduce fever and ease aches, cough, runny nose, sneezing, and allergy-related discomfort for a more peaceful rest."
+        ],
+        "active_ingredients": [
+          "Acetaminophen 325 mg",
+          "Dextromethorphan HBr 15 mg",
+          "Doxylamine Succinate 6.25 mg"
+        ],
+        "directions": [
+          "Adults and children 12 years and over: take 2 capsules every 6 hours. • Do not exceed 4 doses within a 24-hour period."
+        ],
+        "warnings": [
+          "Do not use if you are taking other medications containing acetaminophen. Do not give to children under 12 years. Keep out of reach of children. Ask a doctor if symptoms persist. Store at room temperature between 68–77°F (20–25°C). Do not use if the blister package seal is pierced or torn."
+        ],
+        "filters": {
+          "age": [],
+          "symptoms": [],
+          "format": "capsules",
+          "flavor": [],
+          "relief_type": [
+            "multi-symptom"
+          ]
+        }
+      },
+      {
+        "id": "sanatos-x-children",
+        "slug": "sanatos-x-children",
+        "primary_category_id": "ninos-y-bebes",
+        "category_ids": [
+          "ninos-y-bebes",
+          "productos"
+        ],
+        "audience": "kids",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/14-0115.webp",
+        "amazon_url": "",
+        "vas_al_super_url": "https://vasalsuper.store/products/sanatos-x-children-4oz?_pos=1&_sid=bd6fca66b&_ss=r",
+        "name": "Sanatos X Children",
+        "short_description": "Fast-acting, multi-symptom relief for fever",
+        "highlights": {
+          "headline": "Specially formulated to help deliver fast, effective relief from cough, flu, and fever symptoms in children ages 6 and up",
+          "bullets": [
+            "Fast-acting relief",
+            "Made in the USA",
+            "Great-tasting berry flavor"
+          ]
+        },
+        "uses": [
+          "Helps reduce fever while providing expectorant and nasal decongestant relief."
+        ],
+        "active_ingredients": [
+          "Acetaminophen 325 mg",
+          "Dextromethorphan HBr 10 mg",
+          "Guaifenesin 200 mg",
+          "Phenylephrine HCl 5 mg"
+        ],
+        "directions": [
+          "Children 6–12 years: 10 mL every 4 hours.",
+          "Do not use in children under 6 years.",
+          "Do not exceed 5 doses in 24 hours."
+        ],
+        "warnings": [
+          "Keep out of reach of children. Do not use in children under 6 years. If symptoms persist, consult a pediatrician. Store at 59–86°F (15–30°C)"
+        ],
+        "filters": {
+          "age": [
+            "6+"
+          ],
+          "symptoms": [
+            "cough",
+            "fever"
+          ],
+          "format": "syrup",
+          "flavor": [
+            "berries"
+          ],
+          "relief_type": []
+        }
+      },
+      {
+        "id": "sanatos-children",
+        "slug": "sanatos-children",
+        "primary_category_id": "ninos-y-bebes",
+        "category_ids": [
+          "ninos-y-bebes",
+          "productos"
+        ],
+        "audience": "kids",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/14-0072.webp",
+        "amazon_url": "https://www.amazon.com/SANATOS-Childrens-Congestion-Non-Drowsy-Alcohol-Free/dp/B016CAQ5FK/ref=sr_1_1_sspa?crid=2T4DRLELZNA8G&keywords=sanatos+children+pharmandel&qid=1764364856&refresh=1&sprefix=sanatos+children+pharmadel%2Caps%2C217&sr=8-1-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&psc=1",
+        "vas_al_super_url": "",
+        "name": "SanaTos Children",
+        "short_description": "Trusted relief from cough and congestion",
+        "highlights": {
+          "headline": "",
+          "bullets": [
+            "Alcohol-free and non-drowsy",
+            "Made in the USA",
+            "Designed for children ages 2+"
+          ]
+        },
+        "uses": [
+          "Helps relieve cough and loosen chest mucus."
+        ],
+        "active_ingredients": [
+          "Dextromethorphan HBr 5 mg",
+          "Guaifenesin 50 mg"
+        ],
+        "directions": [
+          "Children ages 2–6 years: ½–1 teaspoon every 4 hours",
+          "Children ages 6–12 years: 1–2 teaspoons every 4 hours",
+          "Children under 2 years: ask a doctor",
+          "Do not exceed 6 doses in 24 hours."
+        ],
+        "warnings": [
+          "Keep out of reach of children. Ask a pediatrician if symptoms persist. Store at 68–77°F (20–25°C)"
+        ],
+        "filters": {
+          "age": [
+            "2-6"
+          ],
+          "symptoms": [
+            "congestion",
+            "cough"
+          ],
+          "format": "syrup",
+          "flavor": [
+            "cherry"
+          ],
+          "relief_type": []
+        }
+      },
+      {
+        "id": "sanatos-toddlers",
+        "slug": "sanatos-toddlers",
+        "primary_category_id": "ninos-y-bebes",
+        "category_ids": [
+          "ninos-y-bebes",
+          "productos"
+        ],
+        "audience": "kids",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/products/36-0136.webp",
+        "amazon_url": "https://www.amazon.com/SANATOS-Dextromethorphan-Guaifenesin-Non-Drowsy-Alcohol-Free/dp/B0BQJT9LPK?ref_=ast_sto_dp&th=1",
+        "vas_al_super_url": "",
+        "name": "SanaTos Toddlers",
+        "short_description": "Gentle, trusted relief designed especially for toddlers",
+        "highlights": {
+          "headline": "",
+          "bullets": [
+            "Alcohol-free and non-drowsy",
+            "Made in the USA",
+            "Designed for children ages 2+"
+          ]
+        },
+        "uses": [
+          "Helps relieve cough and loosen chest mucus."
+        ],
+        "active_ingredients": [
+          "Dextromethorphan HBr 2.5 mg",
+          "Guaifenesin 50 mg"
+        ],
+        "directions": [
+          "Shake well before use.",
+          "Give 2.5 mL every 4 hours to children 2–6 years old.",
+          "Do not exceed 6 doses in 24 hours."
+        ],
+        "warnings": [
+          "Keep out of reach of children. Do not give to children under 2 years unless directed by a doctor. Store at 59–86°F (15–30°C). Do not refrigerate."
+        ],
+        "filters": {
+          "age": [
+            "0-2"
+          ],
+          "symptoms": [
+            "congestion",
+            "cough"
+          ],
+          "format": "syrup",
+          "flavor": [
+            "cherry"
+          ],
+          "relief_type": []
+        }
+      }
+    ]
+  }
+}

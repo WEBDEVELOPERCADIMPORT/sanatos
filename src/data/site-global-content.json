@@ -1,0 +1,238 @@
+{
+  "es": {
+    "brand": {
+      "name": "SanaTos",
+      "logo": "/images/home/sanatos-logo.svg",
+      "logoAlt": "SanaTos - Dile adiós a la tos",
+      "slogan": "Dile adiós a la tos con SANATOS"
+    },
+    "nav": [
+      {
+        "id": "productos",
+        "label": "Productos",
+        "path": "product_cat/productos",
+        "children": [
+          {
+            "id": "ninos-y-bebes",
+            "label": "Niños & bebés",
+            "path": "product_cat/ninos-bebes"
+          },
+          {
+            "id": "resfriado-y-gripe",
+            "label": "Resfriado y gripe",
+            "path": "product_cat/resfriado-y-gripe"
+          },
+          {
+            "id": "dolor-y-fiebre",
+            "label": "Dolor y fiebre",
+            "path": "product_cat/dolor-y-fiebre"
+          },
+          {
+            "id": "alivio-diurno-y-nocturno",
+            "label": "Alivio diurno y nocturno",
+            "path": "product_cat/alivio-diurno-y-nocturno"
+          }
+        ]
+      },
+      {
+        "id": "adultos",
+        "label": "Adultos",
+        "path": "product_cat/adultos"
+      },
+      {
+        "id": "ninos",
+        "label": "Niños",
+        "path": "product_cat/ninos-bebes"
+      },
+      {
+        "id": "donde-comprar",
+        "label": "¿Dónde comprar?",
+        "path": "#donde-comprar"
+      }
+    ],
+    "footer": {
+      "links": [
+        { "label": "PRODUCTOS", "path": "product_cat/productos" },
+        { "label": "ADULTOS", "path": "product_cat/adultos" },
+        { "label": "NIÑOS Y BEBÉS", "path": "product_cat/ninos-bebes" },
+        { "label": "¿DÓNDE COMPRAR?", "path": "#donde-comprar" }
+      ],
+      "rights": "©2025 SanaTos. Todos los Derechos Reservados"
+    },
+    "ui": {
+      "categoriesHeading": "Categorías",
+      "homeBreadcrumb": "Home",
+      "viewProducts": "Ver productos",
+      "viewDetails": "Ver detalles",
+      "filterBy": "Filtrar por:",
+      "viewFilters": "Ver filtros",
+      "closeFilters": "Cerrar filtros",
+      "applyFilters": "Ver resultados",
+      "clearFilters": "Clear filters",
+      "noProductsFound": "No se encontraron productos con los filtros seleccionados.",
+      "languageLabel": "ES",
+      "otherLanguageLabel": "EN",
+      "otherLanguageCode": "en",
+      "filterGroups": {
+        "age": "Edad",
+        "symptoms": "Síntoma",
+        "format": "Formato",
+        "flavor": "Sabor",
+        "reliefType": "Tipo de alivio"
+      },
+      "filterOptions": {
+        "age": {
+          "0-2": "0-2 años",
+          "2-6": "2-6 años",
+          "6+": "+6 años"
+        },
+        "symptoms": {
+          "congestion": "Congestion",
+          "body-pain": "Dolor corporal",
+          "headache": "Dolor de cabeza",
+          "sore-throat": "Dolor de garganta",
+          "fever": "Fiebre",
+          "runny-nose": "Flujo nasal",
+          "cold": "Resfriado",
+          "cough": "Tos"
+        },
+        "format": {
+          "capsules": "Cápsulas",
+          "syrup": "Jarabe",
+          "tablets": "Tabletas",
+          "tea": "Té"
+        },
+        "flavor": {
+          "berries": "Bayas",
+          "cherry": "Cereza",
+          "eucalyptus": "Eucalipto",
+          "lemon": "Limón",
+          "chamomile": "Manzanilla",
+          "honey": "Miel"
+        },
+        "reliefType": {
+          "fast-action": "Acción rápida",
+          "multi-symptom": "Multi-síntoma"
+        }
+      }
+    }
+  },
+  "en": {
+    "brand": {
+      "name": "SanaTos",
+      "logo": "/images/home/sanatos-logo.svg",
+      "logoAlt": "SanaTos - Say goodbye to cough",
+      "slogan": "Say goodbye to cough with SANATOS"
+    },
+    "nav": [
+      {
+        "id": "products",
+        "label": "Products",
+        "path": "product_cat/products",
+        "children": [
+          {
+            "id": "ninos-y-bebes",
+            "label": "Children & Toddlers",
+            "path": "product_cat/children-and-toddlers"
+          },
+          {
+            "id": "resfriado-y-gripe",
+            "label": "Cold & Flu",
+            "path": "product_cat/cold-and-flu"
+          },
+          {
+            "id": "dolor-y-fiebre",
+            "label": "Pain & Fever",
+            "path": "product_cat/pain-and-fever"
+          },
+          {
+            "id": "alivio-diurno-y-nocturno",
+            "label": "Day & Night Relief",
+            "path": "product_cat/day-and-night-relief"
+          }
+        ]
+      },
+      {
+        "id": "adults",
+        "label": "Adults",
+        "path": "product_cat/adults"
+      },
+      {
+        "id": "children",
+        "label": "Children",
+        "path": "product_cat/children-and-toddlers"
+      },
+      {
+        "id": "where-to-buy",
+        "label": "Where to buy?",
+        "path": "#donde-comprar"
+      }
+    ],
+    "footer": {
+      "links": [
+        { "label": "PRODUCTS", "path": "product_cat/products" },
+        { "label": "ADULTS", "path": "product_cat/adults" },
+        { "label": "CHILDREN & TODDLERS", "path": "product_cat/children-and-toddlers" },
+        { "label": "WHERE TO BUY?", "path": "#donde-comprar" }
+      ],
+      "rights": "©2025 SanaTos. All Rights Reserved"
+    },
+    "ui": {
+      "categoriesHeading": "Categories",
+      "homeBreadcrumb": "Home",
+      "viewProducts": "View Products",
+      "viewDetails": "View details",
+      "filterBy": "Filter by:",
+      "viewFilters": "View filters",
+      "closeFilters": "Close filters",
+      "applyFilters": "View results",
+      "clearFilters": "Clear filters",
+      "noProductsFound": "No products found with the selected filters.",
+      "languageLabel": "EN",
+      "otherLanguageLabel": "ES",
+      "otherLanguageCode": "es",
+      "filterGroups": {
+        "age": "Age",
+        "symptoms": "Symptom",
+        "format": "Format",
+        "flavor": "Flavor",
+        "reliefType": "Relief Type"
+      },
+      "filterOptions": {
+        "age": {
+          "0-2": "0-2 years",
+          "2-6": "2-6 years",
+          "6+": "6+ years"
+        },
+        "symptoms": {
+          "congestion": "Congestion",
+          "body-pain": "Body pain",
+          "headache": "Headache",
+          "sore-throat": "Sore throat",
+          "fever": "Fever",
+          "runny-nose": "Runny nose",
+          "cold": "Cold",
+          "cough": "Cough"
+        },
+        "format": {
+          "capsules": "Capsules",
+          "syrup": "Syrup",
+          "tablets": "Tablets",
+          "tea": "Tea"
+        },
+        "flavor": {
+          "berries": "Berries",
+          "cherry": "Cherry",
+          "eucalyptus": "Eucalyptus",
+          "lemon": "Lemon",
+          "chamomile": "Chamomile",
+          "honey": "Honey"
+        },
+        "reliefType": {
+          "fast-action": "Fast action",
+          "multi-symptom": "Multi-symptom"
+        }
+      }
+    }
+  }
+}

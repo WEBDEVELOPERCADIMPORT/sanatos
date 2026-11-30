@@ -1,0 +1,58 @@
+{
+  "es": {
+    "usesTitle": "Usos",
+    "activeIngredientsTitle": "Ingredientes activos",
+    "directionsTitle": "Modo de uso",
+    "warningsTitle": "Advertencias",
+    "whereToBuyCta": "¿Dónde comprar?",
+    "whereToBuyPath": "#donde-comprar",
+    "buyOnAmazonCta": "Comprar en Amazon",
+    "buyOnVasAlSuperCta": "Comprar en Vas al Súper",
+    "relatedTitle": "También te puede interesar",
+    "reviews": {
+      "title": "Lo que opinan quienes ya probaron SanaTos",
+      "subtitle": "Experiencias reales de personas que encontraron alivio con SanaTos",
+      "summaryPrefix": "La evaluación general en",
+      "summaryPlatform": "Amazon",
+      "summaryMiddle": "es",
+      "summaryRating": "5.0",
+      "summaryOutOf": "de 5, en base a",
+      "summaryCount": "12 reseñas"
+    },
+    "specsLabels": {
+      "format": "Formato",
+      "symptoms": "Síntomas",
+      "flavor": "Sabor",
+      "age": "Edad",
+      "reliefType": "Tipo de alivio"
+    }
+  },
+  "en": {
+    "usesTitle": "Uses",
+    "activeIngredientsTitle": "Active Ingredients",
+    "directionsTitle": "Directions",
+    "warningsTitle": "Warnings",
+    "whereToBuyCta": "Where to buy?",
+    "whereToBuyPath": "#donde-comprar",
+    "buyOnAmazonCta": "Buy on Amazon",
+    "buyOnVasAlSuperCta": "Buy on Vas al Súper",
+    "relatedTitle": "You may also like",
+    "reviews": {
+      "title": "What people who tried SanaTos say",
+      "subtitle": "Real experiences from people who found relief with SanaTos",
+      "summaryPrefix": "The overall rating on",
+      "summaryPlatform": "Amazon",
+      "summaryMiddle": "is",
+      "summaryRating": "5.0",
+      "summaryOutOf": "out of 5, based on",
+      "summaryCount": "12 reviews"
+    },
+    "specsLabels": {
+      "format": "Format",
+      "symptoms": "Symptoms",
+      "flavor": "Flavor",
+      "age": "Age",
+      "reliefType": "Relief Type"
+    }
+  }
+}

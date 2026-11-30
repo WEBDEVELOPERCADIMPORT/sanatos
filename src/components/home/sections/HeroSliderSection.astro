@@ -1,0 +1,121 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import homeContent from "../../../data/site-home-content.json";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const slides = (homeContent[lang] ?? homeContent.es).hero.slides;
+---
+
+<section class="relative w-full overflow-visible pb-6 sm:pb-10">
+  <div class="relative w-full min-h-[560px] sm:min-h-[640px] flex items-center text-white">
+    {slides.map((slide, index) => (
+      <div
+        class:list={[
+          "hero-slide w-full min-h-[560px] sm:min-h-[640px] relative flex items-center transition-opacity duration-500",
+          index === 0 ? "opacity-100" : "opacity-0 hidden pointer-events-none",
+        ]}
+        data-slide-index={index}
+      >
+        <!-- Full-bleed background image without any overlay -->
+        <img
+          src={slide.bgImage}
+          alt=""
+          aria-hidden="true"
+          class="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none"
+        />
+
+        <!-- Content container -->
+        <div class="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-24 pb-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+            <div class="hidden lg:block lg:col-span-2"></div>
+
+            <!-- Centered Larger Heading & Action Button -->
+            <div class="lg:col-span-6 flex flex-col items-center text-center" data-animate="fade-up">
+              <h1 class="text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold leading-[1.05] tracking-tight mb-8 drop-shadow-sm">
+                {slide.title}
+              </h1>
+              <a href={`/${lang}/${slide.ctaPath}/`} class="btn-pill-white-outline text-base px-8 py-3">
+                {slide.ctaText}
+              </a>
+            </div>
+
+            <!-- Larger Product render overflowing out the bottom of the hero -->
+            <div class="lg:col-span-4 flex items-end justify-center relative z-20 -mb-16 sm:-mb-24 lg:-mb-28" data-animate="slide-in-right">
+              <img
+                src={slide.productImage}
+                alt={slide.productAlt}
+                class="max-h-80 sm:max-h-[430px] lg:max-h-[480px] w-auto object-contain drop-shadow-2xl"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Circular Pagination Dots below hero (inactive = gray, active = orange) -->
+  <div class="flex items-center justify-center gap-3.5 mt-8 relative z-30">
+    {slides.map((_, index) => (
+      <button
+        type="button"
+        class:list={[
+          "hero-dot h-3.5 w-3.5 rounded-full transition-all duration-300 cursor-pointer",
+          index === 0 ? "bg-[#F58220] scale-110" : "bg-[#D1D5DB] hover:bg-gray-400",
+        ]}
+        data-dot-index={index}
+        aria-label={`Slide ${index + 1}`}
+      />
+    ))}
+  </div>
+</section>
+
+<script>
+  function setupHeroSlider() {
+    const slides = Array.from(document.querySelectorAll(".hero-slide")) as HTMLElement[];
+    const dots = Array.from(document.querySelectorAll(".hero-dot")) as HTMLButtonElement[];
+    if (slides.length === 0) return;
+
+    let current = 0;
+
+    const showSlide = (idx: number) => {
+      slides.forEach((el, i) => {
+        if (i === idx) {
+          el.classList.remove("hidden", "opacity-0", "pointer-events-none");
+          el.classList.add("opacity-100");
+        } else {
+          el.classList.add("hidden", "opacity-0", "pointer-events-none");
+          el.classList.remove("opacity-100");
+        }
+      });
+      dots.forEach((dot, i) => {
+        if (i === idx) {
+          dot.classList.remove("bg-[#D1D5DB]", "hover:bg-gray-400");
+          dot.classList.add("bg-[#F58220]", "scale-110");
+        } else {
+          dot.classList.add("bg-[#D1D5DB]", "hover:bg-gray-400");
+          dot.classList.remove("bg-[#F58220]", "scale-110");
+        }
+      });
+      current = idx;
+    };
+
+    dots.forEach((dot, i) => {
+      dot.onclick = () => showSlide(i);
+    });
+
+    const timer = window.setInterval(() => {
+      if (!document.body.contains(slides[0])) {
+        window.clearInterval(timer);
+        return;
+      }
+      showSlide((current + 1) % slides.length);
+    }, 5500);
+  }
+
+  setupHeroSlider();
+  document.addEventListener("astro:page-load", setupHeroSlider);
+</script>

@@ -1,0 +1,39 @@
+---
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  variant?: "light" | "dark";
+}
+
+const { items, variant = "dark" } = Astro.props;
+const isLight = variant === "light";
+---
+
+<nav aria-label="Breadcrumb" class="flex items-center justify-center gap-2 text-xs sm:text-sm">
+  {items.map((item, idx) => (
+    <>
+      {idx > 0 && (
+        <span class={isLight ? "text-white/75" : "text-text-muted"}>›</span>
+      )}
+      {item.href && idx < items.length - 1 ? (
+        <a
+          href={item.href}
+          class:list={[
+            "hover:underline transition-opacity",
+            isLight ? "text-white/90 hover:text-white" : "text-text-muted hover:text-text-main",
+          ]}
+        >
+          {item.label}
+        </a>
+      ) : (
+        <span class={isLight ? "text-white font-medium" : "text-text-main font-medium"}>
+          {item.label}
+        </span>
+      )}
+    </>
+  ))}
+</nav>

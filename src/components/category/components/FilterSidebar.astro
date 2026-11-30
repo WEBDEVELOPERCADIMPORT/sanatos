@@ -1,0 +1,71 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import type { DynamicFacets } from "../../../actions/products/getProductsByCategory.action";
+import { useTranslations } from "../../../i18n/utils.i18n";
+
+interface Props {
+  facets: DynamicFacets;
+  lang: Lang;
+}
+
+const { facets, lang } = Astro.props;
+const globalT = useTranslations(lang);
+const groupLabels = globalT.ui.filterGroups as Record<string, string>;
+const optionLabels = globalT.ui.filterOptions as Record<string, Record<string, string>>;
+
+const facetOrder: Array<{ key: keyof DynamicFacets; dataAttr: string }> = [
+  { key: "age", dataAttr: "age" },
+  { key: "symptoms", dataAttr: "symptoms" },
+  { key: "format", dataAttr: "format" },
+  { key: "flavor", dataAttr: "flavor" },
+  { key: "reliefType", dataAttr: "relief" },
+];
+---
+
+<aside class="w-full" aria-label={globalT.ui.filterBy}>
+  <h2 class="text-xl sm:text-2xl font-extrabold text-text-main mb-6">
+    {globalT.ui.filterBy}
+  </h2>
+
+  <div class="space-y-6">
+    {facetOrder.map(({ key, dataAttr }) => {
+      const values = facets[key];
+      if (!values || values.length === 0) return null;
+      const groupTitle = groupLabels[key] ?? key;
+      const labelsMap = optionLabels[key] ?? {};
+
+      return (
+        <div class="border-b border-gray-200 pb-5">
+          <h3 class="text-sm font-bold text-text-main mb-3">
+            {groupTitle}
+          </h3>
+          <ul class="space-y-1.5">
+            {values.map((val) => (
+              <li>
+                <label class="flex items-center gap-2.5 cursor-pointer group py-0.5">
+                  <input
+                    type="checkbox"
+                    class="filter-checkbox h-3.5 w-3.5 rounded-xs border-gray-300 text-brand-navy focus:ring-brand-navy cursor-pointer"
+                    data-filter-group={dataAttr}
+                    value={val}
+                  />
+                  <span class="text-xs sm:text-sm text-text-muted group-hover:text-text-main transition-colors">
+                    {labelsMap[val] ?? val}
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    })}
+  </div>
+
+  <button
+    type="button"
+    id="clear-filters-btn"
+    class="mt-6 w-full rounded border border-gray-300 bg-white py-2 px-4 text-xs font-medium text-text-muted hover:border-text-main hover:text-text-main transition-colors cursor-pointer"
+  >
+    {globalT.ui.clearFilters}
+  </button>
+</aside>

@@ -1,0 +1,302 @@
+---
+import type { Lang } from "../../i18n/config.i18n";
+import { useTranslations } from "../../i18n/utils.i18n";
+import productsData from "../../data/products/products.data.json";
+
+interface Props {
+  lang: Lang;
+  isHome?: boolean;
+}
+
+const { lang, isHome = false } = Astro.props;
+const t = useTranslations(lang);
+
+const otherLang = t.ui.otherLanguageCode;
+const currentPathWithoutLang = Astro.url.pathname.replace(/^\/(es|en)/, "") || "/";
+const switchLangHref = `/${otherLang}${currentPathWithoutLang === "/" ? "/" : currentPathWithoutLang}`;
+
+const allProducts = productsData.products[lang] ?? productsData.products.es ?? [];
+const megaMenuCategories = (t.navLinks[0]?.children ?? []).map((cat) => {
+  const catProducts = allProducts
+    .filter((p) => p.category_ids.includes(cat.id))
+    .slice(0, 3)
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      image: p.image,
+      href: `/${lang}/product/${p.slug}/`,
+    }));
+  return {
+    ...cat,
+    products: catProducts,
+  };
+});
+---
+
+<header
+  class:list={[
+    "w-full z-40 transition-colors duration-200",
+    isHome
+      ? "absolute top-0 left-0 bg-transparent text-white"
+      : "relative bg-white text-text-main border-b border-gray-100",
+  ]}
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between relative">
+    <!-- Logo -->
+    <a href={`/${lang}/`} class="flex items-center shrink-0">
+      <img
+        src={t.brand.logo}
+        alt={t.brand.logoAlt}
+        class="h-9 w-auto"
+      />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-8">
+      {t.navLinks.map((item) =>
+        item.children && item.children.length > 0 ? (
+          <div id="mega-menu-wrapper" class="static">
+            <button
+              type="button"
+              id="mega-menu-trigger"
+              aria-expanded="false"
+              class:list={[
+                "inline-flex items-center gap-1.5 text-sm font-semibold py-2 transition-opacity hover:opacity-80 cursor-pointer",
+                isHome ? "text-white" : "text-text-main",
+              ]}
+            >
+              <span>{item.label}</span>
+              <svg id="mega-menu-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Mega Menu Dropdown (stays open on click) -->
+            <div
+              id="mega-menu-dropdown"
+              class="hidden absolute left-1/2 -translate-x-1/2 top-full pt-1 w-[min(820px,94vw)] z-50"
+            >
+              <div class="rounded-2xl bg-white text-text-main shadow-2xl border border-gray-100 p-6 grid grid-cols-12 gap-6">
+                <!-- Left: Categories List (click switches products in menu) -->
+                <div class="col-span-4 border-r border-gray-100 pr-4">
+                  <h3 class="text-sm font-extrabold text-text-main mb-3 px-3">
+                    {t.ui.categoriesHeading}
+                  </h3>
+                  <ul class="space-y-1">
+                    {megaMenuCategories.map((cat, idx) => (
+                      <li>
+                        <button
+                          type="button"
+                          data-mega-cat={cat.id}
+                          class:list={[
+                            "mega-cat-trigger w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-left transition-colors cursor-pointer",
+                            idx === 0
+                              ? "bg-surface-light text-text-main"
+                              : "text-text-main hover:bg-surface-light",
+                          ]}
+                        >
+                          <span>{cat.label}</span>
+                          <svg class="w-4 h-4 text-text-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                          </svg>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <!-- Right: Category Products Preview -->
+                <div class="col-span-8 flex flex-col justify-center">
+                  {megaMenuCategories.map((cat, idx) => (
+                    <div
+                      data-mega-panel={cat.id}
+                      class:list={[
+                        "mega-cat-panel w-full",
+                        idx === 0 ? "" : "hidden",
+                      ]}
+                    >
+                      <div class="grid grid-cols-3 gap-4">
+                        {cat.products.map((prod) => (
+                          <a
+                            href={prod.href}
+                            class="group/prod flex flex-col items-center text-center p-2 rounded-xl hover:bg-surface-light/60 transition-colors"
+                          >
+                            <div class="h-36 w-full flex items-center justify-center mb-3">
+                              <img
+                                src={prod.image}
+                                alt={prod.name}
+                                loading="lazy"
+                                class="max-h-full w-auto object-contain transition-transform duration-200 group-hover/prod:scale-105"
+                              />
+                            </div>
+                            <span class="text-xs font-bold text-text-main leading-snug">
+                              {prod.name}
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+                      <div class="mt-4 pt-3 border-t border-gray-100 flex justify-end">
+                        <a
+                          href={`${cat.href}/`}
+                          class="text-xs font-bold text-brand-navy hover:underline inline-flex items-center gap-1"
+                        >
+                          <span>{t.ui.viewProducts}</span>
+                          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <a
+            href={item.href}
+            class:list={[
+              "text-sm font-semibold py-2 transition-opacity hover:opacity-80",
+              isHome ? "text-white" : "text-text-main",
+            ]}
+          >
+            {item.label}
+          </a>
+        )
+      )}
+    </nav>
+
+    <!-- Language Switcher & Mobile Menu Button -->
+    <div class="flex items-center gap-3">
+      <div class="relative group">
+        <button
+          type="button"
+          class:list={[
+            "inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-bold uppercase transition-colors cursor-pointer",
+            isHome
+              ? "border-white/80 text-white bg-white/10 hover:bg-white hover:text-text-main"
+              : "border-text-main text-text-main bg-white hover:bg-surface-light",
+          ]}
+        >
+          <span>{t.ui.languageLabel}</span>
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute right-0 top-full pt-1.5 w-24 z-50">
+          <div class="rounded-xl bg-white shadow-lg border border-gray-100 py-1 overflow-hidden">
+            <a
+              href={switchLangHref}
+              class="block px-4 py-2 text-xs font-bold text-center text-text-main hover:bg-surface-light hover:text-brand-navy"
+            >
+              {t.ui.otherLanguageLabel}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-label="Menu"
+        class:list={[
+          "md:hidden p-2 rounded-lg cursor-pointer",
+          isHome ? "text-white hover:bg-white/10" : "text-text-main hover:bg-surface-light",
+        ]}
+      >
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-menu-drawer" class="hidden md:hidden bg-white text-text-main border-t border-gray-100 shadow-lg">
+    <div class="px-4 py-4 space-y-2">
+      {t.navLinks.map((item) => (
+        <div>
+          <a href={item.href} class="block py-2 text-base font-semibold text-text-main">
+            {item.label}
+          </a>
+          {item.children && (
+            <div class="pl-4 space-y-1 border-l-2 border-gray-100 ml-2">
+              {item.children.map((child) => (
+                <a href={`${child.href}/`} class="block py-1.5 text-sm text-text-muted hover:text-brand-navy">
+                  {child.label}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</header>
+
+<script>
+  function setupNavbar() {
+    const toggle = document.getElementById("mobile-menu-toggle");
+    const drawer = document.getElementById("mobile-menu-drawer");
+    if (toggle && drawer) {
+      toggle.onclick = () => {
+        drawer.classList.toggle("hidden");
+      };
+    }
+
+    const wrapper = document.getElementById("mega-menu-wrapper");
+    const megaTrigger = document.getElementById("mega-menu-trigger");
+    const megaDropdown = document.getElementById("mega-menu-dropdown");
+    const megaChevron = document.getElementById("mega-menu-chevron");
+    const triggers = Array.from(document.querySelectorAll(".mega-cat-trigger")) as HTMLElement[];
+    const panels = Array.from(document.querySelectorAll(".mega-cat-panel")) as HTMLElement[];
+
+    if (megaTrigger && megaDropdown && wrapper) {
+      const setOpen = (open: boolean) => {
+        megaDropdown.classList.toggle("hidden", !open);
+        megaTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+        megaChevron?.classList.toggle("rotate-180", open);
+      };
+
+      megaTrigger.onclick = (e) => {
+        e.stopPropagation();
+        const isOpen = !megaDropdown.classList.contains("hidden");
+        setOpen(!isOpen);
+      };
+
+      document.addEventListener("click", (e) => {
+        if (!wrapper.contains(e.target as Node)) {
+          setOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setOpen(false);
+      });
+    }
+
+    const activateCategory = (catId: string) => {
+      triggers.forEach((tr) => {
+        tr.classList.toggle("bg-surface-light", tr.dataset.megaCat === catId);
+      });
+      panels.forEach((panel) => {
+        panel.classList.toggle("hidden", panel.dataset.megaPanel !== catId);
+      });
+    };
+
+    triggers.forEach((trigger) => {
+      trigger.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const catId = trigger.dataset.megaCat;
+        if (catId) activateCategory(catId);
+      };
+      trigger.onmouseenter = () => {
+        const catId = trigger.dataset.megaCat;
+        if (catId) activateCategory(catId);
+      };
+    });
+  }
+  setupNavbar();
+  document.addEventListener("astro:page-load", setupNavbar);
+</script>

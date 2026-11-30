@@ -1,0 +1,31 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import type { ProductItem } from "../../../actions/products/getProductsByCategory.action";
+import productContent from "../../../data/site-product-content.json";
+import ProductCard from "../../common/ProductCard.astro";
+
+interface Props {
+  products: ProductItem[];
+  lang: Lang;
+  categorySlug: string;
+}
+
+const { products, lang, categorySlug } = Astro.props;
+const pt = productContent[lang] ?? productContent.es;
+---
+
+{products.length > 0 && (
+  <section class="bg-surface-light py-14 sm:py-16 border-t border-gray-200/70">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-text-main text-center mb-10" data-animate="fade-up">
+        {pt.relatedTitle}
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {products.map((p) => (
+          <ProductCard product={p} lang={lang} categorySlug={categorySlug} />
+        ))}
+      </div>
+    </div>
+  </section>
+)}

@@ -1,0 +1,235 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import type { CategoryItem } from "../../../actions/categories/getHomeCategories.action";
+import type { DynamicFacets, ProductItem } from "../../../actions/products/getProductsByCategory.action";
+import { useTranslations } from "../../../i18n/utils.i18n";
+import FilterSidebar from "../components/FilterSidebar.astro";
+import ProductCard from "../../common/ProductCard.astro";
+
+interface Props {
+  category: CategoryItem;
+  products: ProductItem[];
+  facets: DynamicFacets;
+  lang: Lang;
+}
+
+const { category, products, facets, lang } = Astro.props;
+const globalT = useTranslations(lang);
+const categorySlug = category.slug[lang] ?? category.slug.es;
+const subtitle = category.subtitle[lang] ?? category.subtitle.es;
+---
+
+<section class="bg-surface-light py-10 sm:py-14 min-h-[60vh]">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <!-- Filter Sidebar (Desktop inline / Mobile slide-over drawer) -->
+      <div
+        id="filter-drawer"
+        class="hidden lg:block lg:col-span-3 fixed inset-0 z-50 bg-black/50 lg:static lg:inset-auto lg:z-auto lg:bg-transparent"
+        role="dialog"
+        aria-modal="true"
+        aria-label={globalT.ui.filterBy}
+      >
+        <div
+          id="filter-drawer-panel"
+          class="relative w-full max-w-xs sm:max-w-sm h-full bg-white p-6 overflow-y-auto shadow-2xl transition-transform duration-300 -translate-x-full lg:translate-x-0 lg:w-full lg:max-w-none lg:h-auto lg:bg-transparent lg:p-0 lg:shadow-none lg:overflow-visible"
+        >
+          <button
+            type="button"
+            id="close-filters-btn"
+            aria-label={globalT.ui.closeFilters}
+            class="lg:hidden absolute top-4 right-4 h-8 w-8 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 hover:text-text-main transition-colors text-2xl leading-none cursor-pointer"
+          >
+            &times;
+          </button>
+
+          <FilterSidebar facets={facets} lang={lang} />
+
+          <button
+            type="button"
+            id="apply-filters-btn"
+            class="lg:hidden mt-3 w-full rounded bg-brand-navy py-2.5 px-4 text-xs font-semibold text-white hover:opacity-90 transition-opacity cursor-pointer"
+          >
+            {globalT.ui.applyFilters}
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Product Grid -->
+      <div class="lg:col-span-9">
+        <div class="lg:hidden mb-6 flex items-center justify-between gap-4">
+          <button
+            type="button"
+            id="open-filters-btn"
+            class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-text-main shadow-xs hover:border-brand-navy transition-colors cursor-pointer"
+          >
+            <svg
+              class="h-4 w-4 text-brand-navy"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+            </svg>
+            <span>{globalT.ui.viewFilters}</span>
+            <span
+              id="active-filters-badge"
+              class="hidden ml-0.5 inline-flex items-center justify-center rounded-full bg-brand-navy px-2 py-0.5 text-[11px] font-bold text-white leading-none"
+            >
+              0
+            </span>
+          </button>
+        </div>
+
+        {category.hasBanner && subtitle && (
+          <p class="text-sm text-text-muted mb-6">
+            {subtitle}
+          </p>
+        )}
+
+        <div id="category-product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+          {products.map((product) => (
+            <ProductCard
+              product={product}
+              lang={lang}
+              categorySlug={categorySlug}
+            />
+          ))}
+        </div>
+
+        <div id="category-empty-state" class="hidden py-16 text-center">
+          <p class="text-base text-text-muted font-medium">
+            {globalT.ui.noProductsFound}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  let activeFilterKeydownHandler: ((e: KeyboardEvent) => void) | null = null;
+
+  function setupCatalogFilters() {
+    const checkboxes = Array.from(document.querySelectorAll(".filter-checkbox")) as HTMLInputElement[];
+    const cards = Array.from(document.querySelectorAll("#category-product-grid .product-card")) as HTMLElement[];
+    const emptyState = document.getElementById("category-empty-state");
+    const clearBtn = document.getElementById("clear-filters-btn");
+
+    const drawer = document.getElementById("filter-drawer");
+    const drawerPanel = document.getElementById("filter-drawer-panel");
+    const openBtn = document.getElementById("open-filters-btn");
+    const closeBtn = document.getElementById("close-filters-btn");
+    const applyBtn = document.getElementById("apply-filters-btn");
+    const badge = document.getElementById("active-filters-badge");
+
+    if (drawer && drawer.dataset.initialized === "true") return;
+    if (drawer) drawer.dataset.initialized = "true";
+
+    const openDrawer = () => {
+      if (!drawer || !drawerPanel) return;
+      drawer.classList.remove("hidden");
+      drawer.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+      requestAnimationFrame(() => {
+        drawerPanel.classList.remove("-translate-x-full");
+        drawerPanel.classList.add("translate-x-0");
+      });
+    };
+
+    const closeDrawer = () => {
+      if (!drawer || !drawerPanel) return;
+      drawerPanel.classList.add("-translate-x-full");
+      drawerPanel.classList.remove("translate-x-0");
+      document.body.classList.remove("overflow-hidden");
+      window.setTimeout(() => {
+        if (!drawerPanel.classList.contains("translate-x-0")) {
+          drawer.classList.add("hidden");
+          drawer.classList.remove("flex");
+        }
+      }, 300);
+    };
+
+    if (openBtn) openBtn.onclick = openDrawer;
+    if (closeBtn) closeBtn.onclick = closeDrawer;
+    if (applyBtn) applyBtn.onclick = closeDrawer;
+    if (drawer) {
+      drawer.onclick = (e) => {
+        if (e.target === drawer) closeDrawer();
+      };
+    }
+
+    if (activeFilterKeydownHandler) {
+      document.removeEventListener("keydown", activeFilterKeydownHandler);
+    }
+    activeFilterKeydownHandler = (e: KeyboardEvent) => {
+      if (!drawer || !document.body.contains(drawer)) {
+        document.body.classList.remove("overflow-hidden");
+        if (activeFilterKeydownHandler) {
+          document.removeEventListener("keydown", activeFilterKeydownHandler);
+          activeFilterKeydownHandler = null;
+        }
+        return;
+      }
+      if (e.key === "Escape" && !drawer.classList.contains("hidden")) {
+        closeDrawer();
+      }
+    };
+    document.addEventListener("keydown", activeFilterKeydownHandler);
+
+    if (cards.length === 0) return;
+
+    const applyFilters = () => {
+      const active: Record<string, string[]> = {};
+      let selectedCount = 0;
+      checkboxes.forEach((cb) => {
+        if (cb.checked) {
+          selectedCount++;
+          const grp = cb.dataset.filterGroup ?? "";
+          if (!active[grp]) active[grp] = [];
+          active[grp].push(cb.value);
+        }
+      });
+
+      if (badge) {
+        badge.textContent = String(selectedCount);
+        badge.classList.toggle("hidden", selectedCount === 0);
+      }
+
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const matches = Object.entries(active).every(([grp, selectedValues]) => {
+          if (selectedValues.length === 0) return true;
+          const raw = card.getAttribute(`data-${grp}`) ?? "";
+          const cardValues = raw ? raw.split(",") : [];
+          return selectedValues.some((val) => cardValues.includes(val));
+        });
+
+        card.classList.toggle("hidden", !matches);
+        if (matches) visibleCount++;
+      });
+
+      if (emptyState) {
+        emptyState.classList.toggle("hidden", visibleCount > 0);
+      }
+    };
+
+    checkboxes.forEach((cb) => {
+      cb.onchange = applyFilters;
+    });
+
+    if (clearBtn) {
+      clearBtn.onclick = () => {
+        checkboxes.forEach((cb) => (cb.checked = false));
+        applyFilters();
+      };
+    }
+  }
+
+  setupCatalogFilters();
+  document.addEventListener("astro:page-load", setupCatalogFilters);
+</script>

@@ -1,0 +1,40 @@
+{
+  "reviews": [
+    {
+      "id": 1,
+      "name": "Yaima Pimienta",
+      "title": "Elimina la tos de los niños",
+      "comment": "Este producto es muy bueno para la tos de los niños se los recomiendo.",
+      "rating": 5,
+      "date": "hace 1 año",
+      "date_en": "1 year ago"
+    },
+    {
+      "id": 2,
+      "name": "Mila",
+      "title": "Recomendado",
+      "comment": "Es muy bueno para los niños los ayuda con la tos. Lo compré por recomendación de mi doctora.",
+      "rating": 5,
+      "date": "hace 1 año",
+      "date_en": "1 year ago"
+    },
+    {
+      "id": 3,
+      "name": "Carlos Méndez",
+      "title": "Alivio rápido y efectivo",
+      "comment": "Excelente para aliviar la congestión nasal y el dolor de garganta en poco tiempo.",
+      "rating": 5,
+      "date": "hace 8 meses",
+      "date_en": "8 months ago"
+    },
+    {
+      "id": 4,
+      "name": "Sofía Herrera",
+      "title": "Sin sueño durante el día",
+      "comment": "Me ayudó a seguir trabajando sin sentirme cansada mientras controlaba la tos.",
+      "rating": 5,
+      "date": "hace 5 meses",
+      "date_en": "5 months ago"
+    }
+  ]
+}

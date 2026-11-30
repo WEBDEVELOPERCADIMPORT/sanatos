@@ -1,0 +1,124 @@
+{
+  "categories": [
+    {
+      "id": "ninos-y-bebes",
+      "slug": {
+        "es": "ninos-bebes",
+        "en": "children-and-toddlers"
+      },
+      "showInHomeGrid": true,
+      "hasBanner": true,
+      "themeColor": "kids",
+      "bannerImage": "/images/ninos-y-bebes/banner.webp",
+      "cardImage": "/images/ninos-y-bebes/card.webp",
+      "name": {
+        "es": "Niños y bebés",
+        "en": "Children & Toddlers"
+      },
+      "subtitle": {
+        "es": "Alivio suave y eficaz para los más pequeños.",
+        "en": "Gentle and effective relief for the little ones."
+      }
+    },
+    {
+      "id": "resfriado-y-gripe",
+      "slug": {
+        "es": "resfriado-y-gripe",
+        "en": "cold-and-flu"
+      },
+      "showInHomeGrid": true,
+      "hasBanner": true,
+      "themeColor": "cold",
+      "bannerImage": "/images/resfriado-y-gripe/banner.webp",
+      "cardImage": "/images/resfriado-y-gripe/card.webp",
+      "name": {
+        "es": "Alivio del resfriado y la gripe",
+        "en": "Cold & Flu Relief"
+      },
+      "subtitle": {
+        "es": "Fórmulas efectivas contra la congestión, tos y síntomas del resfriado.",
+        "en": "Effective formulas for congestion, cough, and cold symptoms."
+      }
+    },
+    {
+      "id": "dolor-y-fiebre",
+      "slug": {
+        "es": "dolor-y-fiebre",
+        "en": "pain-and-fever"
+      },
+      "showInHomeGrid": true,
+      "hasBanner": true,
+      "themeColor": "pain",
+      "bannerImage": "/images/dolor-y-fiebre/banner.webp",
+      "cardImage": "/images/dolor-y-fiebre/card.webp",
+      "name": {
+        "es": "Dolor y fiebre",
+        "en": "Pain & Fever"
+      },
+      "subtitle": {
+        "es": "Alivio rápido para reducir la fiebre y calmar el dolor.",
+        "en": "Fast relief to reduce fever and ease pain."
+      }
+    },
+    {
+      "id": "alivio-diurno-y-nocturno",
+      "slug": {
+        "es": "alivio-diurno-y-nocturno",
+        "en": "day-and-night-relief"
+      },
+      "showInHomeGrid": true,
+      "hasBanner": true,
+      "themeColor": "day-night",
+      "bannerImage": "/images/alivio-diurno-y-nocturno/banner.webp",
+      "cardImage": "/images/alivio-diurno-y-nocturno/card.webp",
+      "name": {
+        "es": "Alivio diurno y nocturno",
+        "en": "Day & Night Relief"
+      },
+      "subtitle": {
+        "es": "Protección continua para el día sin sueño y descanso reparador por la noche.",
+        "en": "Continuous non-drowsy daytime protection and restful nighttime relief."
+      }
+    },
+    {
+      "id": "adultos",
+      "slug": {
+        "es": "adultos",
+        "en": "adults"
+      },
+      "showInHomeGrid": false,
+      "hasBanner": false,
+      "themeColor": "neutral",
+      "bannerImage": "",
+      "cardImage": "",
+      "name": {
+        "es": "Adultos",
+        "en": "Adults"
+      },
+      "subtitle": {
+        "es": "Línea completa de alivio para adultos en jarabes, cápsulas, tabletas y tés.",
+        "en": "Complete adult relief line in syrups, capsules, tablets, and teas."
+      }
+    },
+    {
+      "id": "productos",
+      "slug": {
+        "es": "productos",
+        "en": "products"
+      },
+      "showInHomeGrid": false,
+      "hasBanner": false,
+      "themeColor": "neutral",
+      "bannerImage": "",
+      "cardImage": "",
+      "name": {
+        "es": "Productos",
+        "en": "Products"
+      },
+      "subtitle": {
+        "es": "Explora todos los productos SanaTos para toda la familia.",
+        "en": "Explore all SanaTos products for the whole family."
+      }
+    }
+  ]
+}
