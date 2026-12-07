@@ -11,7 +11,6 @@ import FamilyBannerSection from "../../components/home/sections/FamilyBannerSect
 import QualityGuaranteeSection from "../../components/home/sections/QualityGuaranteeSection.astro";
 import StoreLocatorSection from "../../components/home/sections/StoreLocatorSection.astro";
 import ComparisonTableSection from "../../components/home/sections/ComparisonTableSection.astro";
-import PromoCvsModal from "../../components/home/components/PromoCvsModal.astro";
 
 const lang = Astro.params.lang as Lang;
 
@@ -41,5 +40,4 @@ const places = placesRes?.data ?? [];
   <QualityGuaranteeSection lang={lang} />
   <StoreLocatorSection lang={lang} places={places} />
   <ComparisonTableSection lang={lang} />
-  <PromoCvsModal lang={lang} />
 </Layout>
