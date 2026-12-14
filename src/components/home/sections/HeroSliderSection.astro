@@ -12,49 +12,60 @@ const slides = (homeContent[lang] ?? homeContent.es).hero.slides;
 
 <section class="relative w-full overflow-visible pb-6 sm:pb-10">
   <div class="relative w-full min-h-[560px] sm:min-h-[640px] flex items-center text-white">
-    {slides.map((slide, index) => (
-      <div
-        class:list={[
-          "hero-slide w-full min-h-[560px] sm:min-h-[640px] relative flex items-center transition-opacity duration-500",
-          index === 0 ? "opacity-100" : "opacity-0 hidden pointer-events-none",
-        ]}
-        data-slide-index={index}
-      >
-        <!-- Full-bleed background image without any overlay -->
-        <img
-          src={slide.bgImage}
-          alt=""
-          aria-hidden="true"
-          class="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none"
-        />
+    {slides.map((slide, index) => {
+      const hasOverlayContent = Boolean(slide.title || slide.ctaText || slide.productImage);
 
-        <!-- Content container -->
-        <div class="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-24 pb-10">
-          <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
-            <div class="hidden lg:block lg:col-span-2"></div>
+      return (
+        <div
+          class:list={[
+            "hero-slide w-full min-h-[560px] sm:min-h-[640px] relative flex items-center transition-opacity duration-500",
+            index === 0 ? "opacity-100" : "opacity-0 hidden pointer-events-none",
+          ]}
+          data-slide-index={index}
+        >
+          <!-- Full-bleed background image without any overlay -->
+          <img
+            src={slide.bgImage}
+            alt={hasOverlayContent ? "" : slide.productAlt}
+            aria-hidden={hasOverlayContent ? "true" : undefined}
+            class="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none"
+          />
 
-            <!-- Centered Larger Heading & Action Button -->
-            <div class="lg:col-span-6 flex flex-col items-center text-center" data-animate="fade-up">
-              <h1 class="text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold leading-[1.05] tracking-tight mb-8 drop-shadow-sm">
-                {slide.title}
-              </h1>
-              <a href={`/${lang}/${slide.ctaPath}/`} class="btn-pill-white-outline text-base px-8 py-3">
-                {slide.ctaText}
-              </a>
+          {hasOverlayContent && (
+            <div class="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-24 pb-10">
+              <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+                <div class="hidden lg:block lg:col-span-2"></div>
+
+                <!-- Centered Larger Heading & Action Button -->
+                <div class="lg:col-span-6 flex flex-col items-center text-center" data-animate="fade-up">
+                  {slide.title && (
+                    <h1 class="text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold leading-[1.05] tracking-tight mb-8 drop-shadow-sm">
+                      {slide.title}
+                    </h1>
+                  )}
+                  {slide.ctaText && slide.ctaPath && (
+                    <a href={`/${lang}/${slide.ctaPath}/`} class="btn-pill-white-outline text-base px-8 py-3">
+                      {slide.ctaText}
+                    </a>
+                  )}
+                </div>
+
+                <!-- Larger Product render overflowing out the bottom of the hero -->
+                {slide.productImage && (
+                  <div class="lg:col-span-4 flex items-end justify-center relative z-20 -mb-16 sm:-mb-24 lg:-mb-28" data-animate="slide-in-right">
+                    <img
+                      src={slide.productImage}
+                      alt={slide.productAlt}
+                      class="max-h-80 sm:max-h-[430px] lg:max-h-[480px] w-auto object-contain drop-shadow-2xl"
+                    />
+                  </div>
+                )}
+              </div>
             </div>
-
-            <!-- Larger Product render overflowing out the bottom of the hero -->
-            <div class="lg:col-span-4 flex items-end justify-center relative z-20 -mb-16 sm:-mb-24 lg:-mb-28" data-animate="slide-in-right">
-              <img
-                src={slide.productImage}
-                alt={slide.productAlt}
-                class="max-h-80 sm:max-h-[430px] lg:max-h-[480px] w-auto object-contain drop-shadow-2xl"
-              />
-            </div>
-          </div>
+          )}
         </div>
-      </div>
-    ))}
+      );
+    })}
   </div>
 
   <!-- Circular Pagination Dots below hero (inactive = gray, active = orange) -->

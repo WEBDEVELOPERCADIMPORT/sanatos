@@ -11,6 +11,7 @@ import FamilyBannerSection from "../../components/home/sections/FamilyBannerSect
 import QualityGuaranteeSection from "../../components/home/sections/QualityGuaranteeSection.astro";
 import StoreLocatorSection from "../../components/home/sections/StoreLocatorSection.astro";
 import ComparisonTableSection from "../../components/home/sections/ComparisonTableSection.astro";
+import FlyerModal from "../../components/home/components/FlyerModal.astro";
 
 const lang = Astro.params.lang as Lang;
 
@@ -40,4 +41,13 @@ const places = placesRes?.data ?? [];
   <QualityGuaranteeSection lang={lang} />
   <StoreLocatorSection lang={lang} places={places} />
   <ComparisonTableSection lang={lang} />
+  <FlyerModal
+    lang={lang}
+    token={content.flyerModal.token}
+    imageSrc={content.flyerModal.imageSrc}
+    imageAlt={content.flyerModal.imageAlt}
+    closeLabel={content.flyerModal.closeLabel}
+    useCounter={content.flyerModal.useCounter}
+    showEvery={content.flyerModal.showEvery}
+  />
 </Layout>

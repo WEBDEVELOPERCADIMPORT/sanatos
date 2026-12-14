@@ -7,6 +7,15 @@
     "hero": {
       "slides": [
         {
+          "id": "slide-nuevos",
+          "title": "",
+          "ctaText": "",
+          "ctaPath": "",
+          "bgImage": "/images/home/hero-slide-nuevos.png",
+          "productImage": "",
+          "productAlt": "Nuevos SanaTos Cough & Throat Relief Lozenges"
+        },
+        {
           "id": "slide-1",
           "title": "Porque sentirte bien no puede esperar",
           "ctaText": "Conoce nuestros productos",
@@ -105,6 +114,17 @@
       "logoAlt": "CVS Pharmacy",
       "videoSrc": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/video/cvs-promo.mp4",
       "closeLabel": "Cerrar anuncio"
+    },
+    "flyerModal": {
+      "token": "flyer-nuevos-2026-v1",
+      "imageSrc": "/images/home/flayer-nuevos-productos.png",
+      "imageAlt": "Promoción SanaTos",
+      "closeLabel": "Cerrar anuncio",
+      "useCounter": true,
+      "showEvery": 5,
+      "placeholderTitle": "Espacio para Flyer Vertical",
+      "placeholderDimensions": "900 × 1200 px (o 1080 × 1440 px)",
+      "placeholderRatio": "Formato vertical 3:4 · PNG o WebP"
     },
     "comparisonSection": {
       "title": "Una línea completa adaptada a cada necesidad",
@@ -225,6 +245,15 @@
     "hero": {
       "slides": [
         {
+          "id": "slide-nuevos",
+          "title": "",
+          "ctaText": "",
+          "ctaPath": "",
+          "bgImage": "/images/home/hero-slide-nuevos.png",
+          "productImage": "",
+          "productAlt": "New SanaTos Cough & Throat Relief Lozenges"
+        },
+        {
           "id": "slide-1",
           "title": "Because feeling good can't wait",
           "ctaText": "Discover our products",
@@ -323,6 +352,17 @@
       "logoAlt": "CVS Pharmacy",
       "videoSrc": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/655242c4-29da-46f1-8259-3c5da4ab3882/video/cvs-promo.mp4",
       "closeLabel": "Close announcement"
+    },
+    "flyerModal": {
+      "token": "flyer-nuevos-2026-v1",
+      "imageSrc": "/images/home/flayer-nuevos-productos.png",
+      "imageAlt": "SanaTos Promotion",
+      "closeLabel": "Close announcement",
+      "useCounter": true,
+      "showEvery": 5,
+      "placeholderTitle": "Vertical Flyer Space",
+      "placeholderDimensions": "900 × 1200 px (or 1080 × 1440 px)",
+      "placeholderRatio": "3:4 vertical format · PNG or WebP"
     },
     "comparisonSection": {
       "title": "A complete line adapted to every need",

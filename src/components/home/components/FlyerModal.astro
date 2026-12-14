@@ -1,0 +1,165 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import homeContent from "../../../data/site-home-content.json";
+
+interface Props {
+  lang: Lang;
+  token: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  closeLabel?: string;
+  useCounter?: boolean;
+  showEvery?: number;
+}
+
+const {
+  lang,
+  token,
+  imageSrc = "",
+  imageAlt,
+  closeLabel,
+  useCounter = false,
+  showEvery = 5,
+} = Astro.props;
+
+const t = (homeContent[lang] ?? homeContent.es).flyerModal;
+const resolvedAlt = imageAlt || t.imageAlt;
+const resolvedCloseLabel = closeLabel || t.closeLabel;
+---
+
+<div
+  id="flyer-promo-modal"
+  data-flyer-token={token}
+  data-use-counter={String(useCounter)}
+  data-show-every={String(showEvery)}
+  role="dialog"
+  aria-modal="true"
+  aria-label={resolvedAlt}
+  class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 transition-opacity duration-300"
+>
+  <div class="relative w-full max-w-[420px] sm:max-w-[460px] max-h-[85vh] flex items-center justify-center">
+    <button
+      type="button"
+      id="flyer-promo-close"
+      aria-label={resolvedCloseLabel}
+      class="absolute -top-3 -right-3 z-10 h-9 w-9 rounded-full bg-black/80 text-white border border-white/25 shadow-lg flex items-center justify-center hover:bg-black transition-colors text-2xl leading-none cursor-pointer"
+    >
+      &times;
+    </button>
+
+    {imageSrc ? (
+      <img
+        src={imageSrc}
+        alt={resolvedAlt}
+        class="w-full h-auto max-h-[85vh] object-contain rounded-2xl shadow-2xl select-none"
+      />
+    ) : (
+      <div class="w-full aspect-[3/4] max-h-[85vh] rounded-2xl border-2 border-dashed border-white/60 bg-black/40 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center text-white">
+        <p class="text-sm uppercase tracking-widest text-white/70 font-semibold mb-2">
+          {t.placeholderTitle}
+        </p>
+        <p class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+          {t.placeholderDimensions}
+        </p>
+        <p class="text-xs sm:text-sm text-white/75">
+          {t.placeholderRatio}
+        </p>
+      </div>
+    )}
+  </div>
+</div>
+
+<script>
+  let activeFlyerKeydownHandler: ((e: KeyboardEvent) => void) | null = null;
+
+  function setupFlyerModal() {
+    const modal = document.getElementById("flyer-promo-modal");
+    const closeBtn = document.getElementById("flyer-promo-close");
+    if (!modal || !closeBtn) return;
+
+    if (modal.dataset.initialized === "true") return;
+    modal.dataset.initialized = "true";
+
+    const token = modal.dataset.flyerToken?.trim();
+    if (!token) return;
+
+    const useCounter = modal.dataset.useCounter === "true";
+    const parsedShowEvery = Number.parseInt(modal.dataset.showEvery ?? "5", 10);
+    const showEvery = Number.isFinite(parsedShowEvery) && parsedShowEvery > 0 ? parsedShowEvery : 5;
+
+    const dismissedKey = `sanatos_flyer_dismissed_${token}`;
+    const countKey = `sanatos_flyer_count_${token}`;
+
+    let shouldShow = true;
+
+    try {
+      const isDismissed = localStorage.getItem(dismissedKey) === "true";
+      if (isDismissed) {
+        if (!useCounter) {
+          shouldShow = false;
+        } else {
+          const currentCount = Number.parseInt(localStorage.getItem(countKey) ?? "0", 10) || 0;
+          const nextCount = currentCount + 1;
+          if (nextCount >= showEvery) {
+            localStorage.setItem(countKey, "0");
+            shouldShow = true;
+          } else {
+            localStorage.setItem(countKey, String(nextCount));
+            shouldShow = false;
+          }
+        }
+      }
+    } catch {
+      // Ignore storage access errors in restricted browsing modes
+    }
+
+    if (!shouldShow) {
+      modal.classList.add("hidden");
+      return;
+    }
+
+    modal.classList.remove("hidden");
+
+    const closeModal = () => {
+      modal.classList.add("hidden");
+      try {
+        localStorage.setItem(dismissedKey, "true");
+        if (useCounter) {
+          localStorage.setItem(countKey, "0");
+        }
+      } catch {
+        // Ignore storage access errors
+      }
+      if (activeFlyerKeydownHandler) {
+        document.removeEventListener("keydown", activeFlyerKeydownHandler);
+        activeFlyerKeydownHandler = null;
+      }
+    };
+
+    if (activeFlyerKeydownHandler) {
+      document.removeEventListener("keydown", activeFlyerKeydownHandler);
+    }
+
+    activeFlyerKeydownHandler = (e: KeyboardEvent) => {
+      if (!document.body.contains(modal)) {
+        if (activeFlyerKeydownHandler) {
+          document.removeEventListener("keydown", activeFlyerKeydownHandler);
+          activeFlyerKeydownHandler = null;
+        }
+        return;
+      }
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+        closeModal();
+      }
+    };
+
+    closeBtn.onclick = closeModal;
+    modal.onclick = (e) => {
+      if (e.target === modal) closeModal();
+    };
+    document.addEventListener("keydown", activeFlyerKeydownHandler);
+  }
+
+  setupFlyerModal();
+  document.addEventListener("astro:page-load", setupFlyerModal);
+</script>
