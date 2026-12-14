@@ -1,6 +1,7 @@
 ---
 import type { Lang } from "../i18n/config.i18n";
 import { LANGUAGES } from "../i18n/config.i18n";
+import { actions } from "astro:actions";
 import Navbar from "../components/common/Navbar.astro";
 import Footer from "../components/common/Footer.astro";
 import { ClientRouter } from "astro:transitions";
@@ -47,6 +48,11 @@ const alternateLinks = Object.keys(LANGUAGES).map((l) => ({
 }));
 const defaultLink = new URL(`/es${cleanRoute ? `/${cleanRoute}` : ""}`, baseUrl)
 	.href;
+
+const { data: navProductsRes } = await Astro.callAction(actions.getProducts, {
+	lang,
+});
+const navProducts = navProductsRes?.data ?? [];
 ---
 
 <!doctype html>
@@ -96,7 +102,7 @@ const defaultLink = new URL(`/es${cleanRoute ? `/${cleanRoute}` : ""}`, baseUrl)
 	<body
 		class="bg-white text-text-main antialiased min-h-screen flex flex-col"
 	>
-		<Navbar lang={lang} isHome={isHome} />
+		<Navbar lang={lang} isHome={isHome} products={navProducts} />
 		<main class="flex-1">
 			<slot />
 		</main>

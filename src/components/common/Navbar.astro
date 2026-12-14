@@ -1,21 +1,22 @@
 ---
 import type { Lang } from "../../i18n/config.i18n";
 import { useTranslations } from "../../i18n/utils.i18n";
-import productsData from "../../data/products/products.data.json";
+import type { ProductItem } from "../../services/products.service";
 
 interface Props {
   lang: Lang;
   isHome?: boolean;
+  products?: ProductItem[];
 }
 
-const { lang, isHome = false } = Astro.props;
+const { lang, isHome = false, products = [] } = Astro.props;
 const t = useTranslations(lang);
 
 const otherLang = t.ui.otherLanguageCode;
 const currentPathWithoutLang = Astro.url.pathname.replace(/^\/(es|en)/, "") || "/";
 const switchLangHref = `/${otherLang}${currentPathWithoutLang === "/" ? "/" : currentPathWithoutLang}`;
 
-const allProducts = productsData.products[lang] ?? productsData.products.es ?? [];
+const allProducts = products;
 const megaMenuCategories = (t.navLinks[0]?.children ?? []).map((cat) => {
   const catProducts = allProducts
     .filter((p) => p.category_ids.includes(cat.id))
