@@ -6,14 +6,30 @@ interface Props {
   lang: Lang;
 }
 
+interface HeroSlide {
+  id: string;
+  title: string;
+  ctaText: string;
+  ctaPath: string;
+  bgImage: string;
+  bgVideo?: string;
+  productImage: string;
+  productAlt: string;
+}
+
+const isVideoAsset = (src?: string): boolean =>
+  Boolean(src && /\.(mp4|webm|mov|ogg)(\?.*)?$/i.test(src));
+
 const { lang } = Astro.props;
-const slides = (homeContent[lang] ?? homeContent.es).hero.slides;
+const slides = (homeContent[lang] ?? homeContent.es).hero.slides as HeroSlide[];
 ---
 
 <section class="relative w-full overflow-visible pb-6 sm:pb-10">
   <div class="relative w-full min-h-[560px] sm:min-h-[640px] flex items-center text-white">
     {slides.map((slide, index) => {
       const hasOverlayContent = Boolean(slide.title || slide.ctaText || slide.productImage);
+      const videoSrc = slide.bgVideo || (isVideoAsset(slide.bgImage) ? slide.bgImage : "");
+      const posterSrc = !isVideoAsset(slide.bgImage) ? slide.bgImage : undefined;
 
       return (
         <div
@@ -23,13 +39,28 @@ const slides = (homeContent[lang] ?? homeContent.es).hero.slides;
           ]}
           data-slide-index={index}
         >
-          <!-- Full-bleed background image without any overlay -->
-          <img
-            src={slide.bgImage}
-            alt={hasOverlayContent ? "" : slide.productAlt}
-            aria-hidden={hasOverlayContent ? "true" : undefined}
-            class="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none"
-          />
+          {/* Full-bleed background video or image */}
+          {videoSrc ? (
+            <video
+              src={videoSrc}
+              poster={posterSrc}
+              autoplay
+              muted
+              loop
+              playsinline
+              preload={index === 0 ? "auto" : "metadata"}
+              aria-hidden={hasOverlayContent ? "true" : undefined}
+              aria-label={!hasOverlayContent ? slide.productAlt : undefined}
+              class="hero-bg-video absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none"
+            />
+          ) : (
+            <img
+              src={slide.bgImage}
+              alt={hasOverlayContent ? "" : slide.productAlt}
+              aria-hidden={hasOverlayContent ? "true" : undefined}
+              class="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none"
+            />
+          )}
 
           {hasOverlayContent && (
             <div class="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-24 pb-10">
@@ -90,17 +121,33 @@ const slides = (homeContent[lang] ?? homeContent.es).hero.slides;
     const dots = Array.from(document.querySelectorAll(".hero-dot")) as HTMLButtonElement[];
     if (slides.length === 0) return;
 
+    const firstSlide = slides[0];
+    if (firstSlide.dataset.sliderInitialized === "true") return;
+    firstSlide.dataset.sliderInitialized = "true";
+
     let current = 0;
+
+    const syncVideoPlayback = (slideEl: HTMLElement, isActive: boolean) => {
+      const video = slideEl.querySelector("video.hero-bg-video") as HTMLVideoElement | null;
+      if (!video) return;
+      if (isActive) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
 
     const showSlide = (idx: number) => {
       slides.forEach((el, i) => {
-        if (i === idx) {
+        const isActive = i === idx;
+        if (isActive) {
           el.classList.remove("hidden", "opacity-0", "pointer-events-none");
           el.classList.add("opacity-100");
         } else {
           el.classList.add("hidden", "opacity-0", "pointer-events-none");
           el.classList.remove("opacity-100");
         }
+        syncVideoPlayback(el, isActive);
       });
       dots.forEach((dot, i) => {
         if (i === idx) {
@@ -114,17 +161,27 @@ const slides = (homeContent[lang] ?? homeContent.es).hero.slides;
       current = idx;
     };
 
-    dots.forEach((dot, i) => {
-      dot.onclick = () => showSlide(i);
-    });
-
-    const timer = window.setInterval(() => {
-      if (!document.body.contains(slides[0])) {
+    let timer = window.setInterval(() => {
+      if (!document.body.contains(firstSlide)) {
         window.clearInterval(timer);
         return;
       }
       showSlide((current + 1) % slides.length);
-    }, 5500);
+    }, 5000);
+
+    dots.forEach((dot, i) => {
+      dot.onclick = () => {
+        showSlide(i);
+        window.clearInterval(timer);
+        timer = window.setInterval(() => {
+          if (!document.body.contains(firstSlide)) {
+            window.clearInterval(timer);
+            return;
+          }
+          showSlide((current + 1) % slides.length);
+        }, 5500);
+      };
+    });
   }
 
   setupHeroSlider();
