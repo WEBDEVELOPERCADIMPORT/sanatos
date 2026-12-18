@@ -22,9 +22,13 @@ const {
   showEvery = 5,
 } = Astro.props;
 
+const isVideoAsset = (src?: string): boolean =>
+  Boolean(src && /\.(mp4|webm|mov|ogg|m4v)(\?.*)?$/i.test(src));
+
 const t = (homeContent[lang] ?? homeContent.es).flyerModal;
 const resolvedAlt = imageAlt || t.imageAlt;
 const resolvedCloseLabel = closeLabel || t.closeLabel;
+const isVideo = isVideoAsset(imageSrc);
 ---
 
 <div
@@ -37,7 +41,12 @@ const resolvedCloseLabel = closeLabel || t.closeLabel;
   aria-label={resolvedAlt}
   class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 transition-opacity duration-300"
 >
-  <div class="relative w-full max-w-[420px] sm:max-w-[460px] max-h-[85vh] flex items-center justify-center">
+  <div
+    class:list={[
+      "relative max-w-[420px] sm:max-w-[460px] max-h-[85vh] flex items-center justify-center",
+      isVideo ? "w-fit" : "w-full",
+    ]}
+  >
     <button
       type="button"
       id="flyer-promo-close"
@@ -47,25 +56,75 @@ const resolvedCloseLabel = closeLabel || t.closeLabel;
       &times;
     </button>
 
-    {imageSrc ? (
-      <img
-        src={imageSrc}
-        alt={resolvedAlt}
-        class="w-full h-auto max-h-[85vh] object-contain rounded-2xl shadow-2xl select-none"
-      />
-    ) : (
-      <div class="w-full aspect-[3/4] max-h-[85vh] rounded-2xl border-2 border-dashed border-white/60 bg-black/40 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center text-white">
-        <p class="text-sm uppercase tracking-widest text-white/70 font-semibold mb-2">
-          {t.placeholderTitle}
-        </p>
-        <p class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
-          {t.placeholderDimensions}
-        </p>
-        <p class="text-xs sm:text-sm text-white/75">
-          {t.placeholderRatio}
-        </p>
-      </div>
-    )}
+    {
+      imageSrc ? (
+        isVideo ? (
+          <div class="relative inline-flex max-w-full max-h-[85vh] items-center justify-center">
+            <video
+              id="flyer-promo-video"
+              src={imageSrc}
+              loop
+              playsinline
+              preload="auto"
+              aria-label={resolvedAlt}
+              class="block w-auto h-auto max-w-full max-h-[85vh] rounded-2xl shadow-2xl select-none"
+            />
+            <button
+              type="button"
+              id="flyer-promo-mute"
+              aria-label="Silenciar"
+              aria-pressed="true"
+              class="absolute bottom-3 right-3 z-10 h-10 w-10 rounded-full bg-black/70 text-white border border-white/25 backdrop-blur-sm shadow-lg flex items-center justify-center hover:bg-black/90 transition-colors cursor-pointer"
+            >
+              <svg
+                class="icon-muted hidden h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+              </svg>
+              <svg
+                class="icon-unmuted h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+            </button>
+          </div>
+        ) : (
+          <img
+            src={imageSrc}
+            alt={resolvedAlt}
+            class="w-full h-auto max-h-[85vh] object-contain rounded-2xl shadow-2xl select-none"
+          />
+        )
+      ) : (
+        <div class="w-full aspect-[3/4] max-h-[85vh] rounded-2xl border-2 border-dashed border-white/60 bg-black/40 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center text-white">
+          <p class="text-sm uppercase tracking-widest text-white/70 font-semibold mb-2">
+            {t.placeholderTitle}
+          </p>
+          <p class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+            {t.placeholderDimensions}
+          </p>
+          <p class="text-xs sm:text-sm text-white/75">{t.placeholderRatio}</p>
+        </div>
+      )
+    }
   </div>
 </div>
 
@@ -75,6 +134,12 @@ const resolvedCloseLabel = closeLabel || t.closeLabel;
   function setupFlyerModal() {
     const modal = document.getElementById("flyer-promo-modal");
     const closeBtn = document.getElementById("flyer-promo-close");
+    const video = document.getElementById(
+      "flyer-promo-video",
+    ) as HTMLVideoElement | null;
+    const muteBtn = document.getElementById(
+      "flyer-promo-mute",
+    ) as HTMLButtonElement | null;
     if (!modal || !closeBtn) return;
 
     if (modal.dataset.initialized === "true") return;
@@ -85,7 +150,10 @@ const resolvedCloseLabel = closeLabel || t.closeLabel;
 
     const useCounter = modal.dataset.useCounter === "true";
     const parsedShowEvery = Number.parseInt(modal.dataset.showEvery ?? "5", 10);
-    const showEvery = Number.isFinite(parsedShowEvery) && parsedShowEvery > 0 ? parsedShowEvery : 5;
+    const showEvery =
+      Number.isFinite(parsedShowEvery) && parsedShowEvery > 0
+        ? parsedShowEvery
+        : 5;
 
     const dismissedKey = `sanatos_flyer_dismissed_${token}`;
     const countKey = `sanatos_flyer_count_${token}`;
@@ -98,7 +166,8 @@ const resolvedCloseLabel = closeLabel || t.closeLabel;
         if (!useCounter) {
           shouldShow = false;
         } else {
-          const currentCount = Number.parseInt(localStorage.getItem(countKey) ?? "0", 10) || 0;
+          const currentCount =
+            Number.parseInt(localStorage.getItem(countKey) ?? "0", 10) || 0;
           const nextCount = currentCount + 1;
           if (nextCount >= showEvery) {
             localStorage.setItem(countKey, "0");
@@ -115,13 +184,143 @@ const resolvedCloseLabel = closeLabel || t.closeLabel;
 
     if (!shouldShow) {
       modal.classList.add("hidden");
+      if (video) {
+        video.pause();
+      }
       return;
     }
 
     modal.classList.remove("hidden");
 
+    if (video) {
+      video.playsInline = true;
+
+      if (
+        video.networkState === HTMLMediaElement.NETWORK_EMPTY ||
+        !video.currentSrc
+      ) {
+        video.load();
+      }
+
+      const syncMuteUi = () => {
+        if (!muteBtn) return;
+        const isMuted = video.muted;
+        const mutedIcon = muteBtn.querySelector(".icon-muted");
+        const unmutedIcon = muteBtn.querySelector(".icon-unmuted");
+        mutedIcon?.classList.toggle("hidden", !isMuted);
+        unmutedIcon?.classList.toggle("hidden", isMuted);
+        muteBtn.setAttribute("aria-pressed", String(!isMuted));
+        muteBtn.setAttribute(
+          "aria-label",
+          isMuted ? "Activar sonido" : "Silenciar",
+        );
+        muteBtn.classList.toggle("animate-pulse", isMuted);
+      };
+
+      let userExplicitlyMuted = false;
+      let unlockHandler: ((e: Event) => void) | null = null;
+
+      const removeUnlockListeners = () => {
+        if (!unlockHandler) return;
+        document.removeEventListener("click", unlockHandler, true);
+        document.removeEventListener("touchend", unlockHandler, true);
+        document.removeEventListener("keydown", unlockHandler, true);
+        unlockHandler = null;
+      };
+
+      const tryPlayWithFallback = async () => {
+        if (
+          userExplicitlyMuted ||
+          modal.classList.contains("hidden") ||
+          !document.body.contains(video)
+        )
+          return;
+        try {
+          video.muted = false;
+          video.defaultMuted = false;
+          await video.play();
+          removeUnlockListeners();
+        } catch {
+          video.muted = true;
+          video.defaultMuted = true;
+          await video.play().catch(() => {});
+
+          if (!unlockHandler) {
+            unlockHandler = (e: Event) => {
+              const target = e.target as Node | null;
+              if (
+                target === closeBtn ||
+                (target && closeBtn.contains(target)) ||
+                target === muteBtn ||
+                (target && muteBtn?.contains(target)) ||
+                target === modal
+              ) {
+                return;
+              }
+              removeUnlockListeners();
+              if (
+                userExplicitlyMuted ||
+                modal.classList.contains("hidden") ||
+                !document.body.contains(video)
+              ) {
+                return;
+              }
+              video.muted = false;
+              video.defaultMuted = false;
+              video
+                .play()
+                .catch(() => {
+                  video.muted = true;
+                  video.defaultMuted = true;
+                })
+                .finally(syncMuteUi);
+            };
+            document.addEventListener("click", unlockHandler, true);
+            document.addEventListener("touchend", unlockHandler, true);
+            document.addEventListener("keydown", unlockHandler, true);
+          }
+        }
+        syncMuteUi();
+      };
+
+      if (muteBtn) {
+        muteBtn.onclick = (e) => {
+          e.stopPropagation();
+          video.muted = !video.muted;
+          video.defaultMuted = video.muted;
+          userExplicitlyMuted = video.muted;
+          removeUnlockListeners();
+          if (!video.muted && video.paused) {
+            video.play().catch(() => {});
+          }
+          syncMuteUi();
+        };
+      }
+
+      modal.addEventListener("flyer:cleanup", removeUnlockListeners, {
+        once: true,
+      });
+
+      tryPlayWithFallback();
+      if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+        video.addEventListener(
+          "canplay",
+          () => {
+            if (video.paused && !userExplicitlyMuted) {
+              tryPlayWithFallback();
+            }
+          },
+          { once: true },
+        );
+      }
+    }
+
     const closeModal = () => {
       modal.classList.add("hidden");
+      modal.dispatchEvent(new CustomEvent("flyer:cleanup"));
+      if (video) {
+        video.pause();
+      }
       try {
         localStorage.setItem(dismissedKey, "true");
         if (useCounter) {

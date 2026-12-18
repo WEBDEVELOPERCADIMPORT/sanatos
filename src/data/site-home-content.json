@@ -118,7 +118,7 @@
     },
     "flyerModal": {
       "token": "flyer-nuevos-2026-v1",
-      "imageSrc": "/images/home/flayer-nuevos-productos.png",
+      "imageSrc": "/images/home/flayer-nuevos-productos.mp4",
       "imageAlt": "Promoción SanaTos",
       "closeLabel": "Cerrar anuncio",
       "useCounter": true,
@@ -357,7 +357,7 @@
     },
     "flyerModal": {
       "token": "flyer-nuevos-2026-v1",
-      "imageSrc": "/images/home/flayer-nuevos-productos.png",
+      "imageSrc": "/images/home/flayer-nuevos-productos.mp4",
       "imageAlt": "SanaTos Promotion",
       "closeLabel": "Close announcement",
       "useCounter": true,
